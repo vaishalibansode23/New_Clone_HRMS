@@ -1,4 +1,4 @@
-import { inject, injectable } from "inversify";
+import {injectable, inject} from "inversify";
 import { AdminRepo } from "./admin.repo";
 import { TYPES } from "../inversify/type.inversify";
 import { sendMail } from '../utils/mailer.config';
