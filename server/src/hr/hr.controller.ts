@@ -4,13 +4,13 @@ import { inject } from "inversify";
 import { HrService } from "./hr.service";
 import { TYPES } from "../inversify/type.inversify";
 import { validateDto } from "../middleware/validateDto.middleware";
-import { OrganizationDto } from "./orgnization/organization.dto";
-import { DeptDto } from "./department/department.dto";
-import { RoleDto } from "./role/role.dto";
+import { OrganizationDto } from "../orgnization/organization.dto";
+import { DeptDto } from "../department/department.dto";
+import { RoleDto } from "../role/role.dto";
 
 @controller("/hr")
 export class HrController {
-  constructor(@inject(TYPES.hrController) private hrService: HrService) {}
+  constructor(@inject(TYPES.hrService) private hrService: HrService) {}
 
   //todo : Create Organization
   @httpPost("/create/organization", validateDto(OrganizationDto))

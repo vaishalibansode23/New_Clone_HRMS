@@ -8,6 +8,6 @@ export const connectToDatabase = async () => {
     await mongoose.connect(process.env.MONGO_URI as string);
     console.log("database connection successful");
   } catch (error) {
-    console.log("error in database connection");
+    console.log("error in database connection", error);
   }
 };
