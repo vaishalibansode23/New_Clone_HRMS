@@ -11,6 +11,7 @@ import cookieParser from "cookie-parser";
 import swaggerUi from 'swagger-ui-express';
 import swaggerSpec from './swagger';
 
+
 const PORT = process.env.PORT || 1400;
 
 const startServer = async () => {

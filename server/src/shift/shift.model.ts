@@ -9,13 +9,13 @@ const shiftSchema=new mongoose.Schema<IShift>({
 
     shiftName:{
         type:String,
-        enum:['General','Second'],
+        default:'General',
         required:true,
 
     },
     time:{
         type:String,
-        enum:['9 to 6','11 to 8'],
+        default:'9 to 6',
         required:true
     }
 });
