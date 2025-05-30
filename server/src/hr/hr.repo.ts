@@ -1,8 +1,8 @@
 import { injectable } from "inversify";
-import { Organization } from './orgnization/orgnization.model';
-import { Dept } from "./department/department.model";
-import { Role } from "./role/role.model";
-import { Shift } from "./shift/shift.model";
+import { Organization } from '../orgnization/orgnization.model';
+import { Dept } from "../department/department.model";
+import { Role } from "../role/role.model";
+import { Shift } from "../shift/shift.model";
 
 @injectable()
 export class HrRepo{

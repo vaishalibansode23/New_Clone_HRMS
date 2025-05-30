@@ -11,7 +11,7 @@ export interface Admin {
 const AdminSchema: Schema = new Schema<Admin>({
     name: { type: String, required: true },
     email: { type: String, required: true, unique: true },
-    password: { type: String, required: true, select: false },
+    password: { type: String, required: true },
     role: {type: String, enum: ['admin']}
 
 });
