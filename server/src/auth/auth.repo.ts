@@ -1,6 +1,7 @@
 import { injectable } from "inversify";
 import bcrypt from 'bcryptjs';
 import jwt from 'jsonwebtoken'
+import { userModel } from "../users/user.model";
 
 @injectable()
 export class AuthRepo{
@@ -8,7 +9,7 @@ export class AuthRepo{
     login = async (email: string, password: string) => {
     try {
       console.log(email,password,"in repo")
-      const existingEmail = await User.findOne({ email: email });
+      const existingEmail = await userModel.findOne({ email: email });
       console.log(existingEmail,"in repo")
       if (!existingEmail) {
         return { status: 404, message: "User Not Found" };

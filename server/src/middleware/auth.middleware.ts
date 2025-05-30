@@ -1,7 +1,7 @@
 import dotenv from "dotenv";
 import jwt, { JwtPayload } from "jsonwebtoken";
 import { Request, Response, NextFunction } from "express";
-import { User } from "../models/user.model";
+import { userModel } from "../users/user.model"; 
 import { blacklistModel } from "../auth/blacklistModel";
 
 dotenv.config();
@@ -47,7 +47,7 @@ export const authMiddleware = async (
     {
         return res.status(401).json({message:"token is blacklisted please login in again"});
     }
-    const user = await User.findById(decoded._id);
+    const user = await userModel.findById(decoded._id);
     if (!user) {
       return res.status(401).json({ message: "User not found" });
     }

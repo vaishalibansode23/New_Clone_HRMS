@@ -1,8 +1,8 @@
+import { user, userModel } from './../users/user.model';
 import { injectable } from "inversify";
 import { AdminModel } from "./admin.model";
 import bcrypt from "bcrypt";
 import jwt from "jsonwebtoken";
-import { employeeModel } from "../employee/employee.model";
 
 
 @injectable()
@@ -35,11 +35,14 @@ export class AdminRepo {
     try {
       const existingEmail = await AdminModel.findOne({ email: email });
       
+      console.log(existingEmail+ "hey");
       
       if (!existingEmail) {
         return { status: 404, message: "User Not Found" };
       }
       const isMatched = await bcrypt.compare(password, existingEmail.password);
+      console.log(isMatched);
+      
       if (!isMatched) {
         return { status: 401, message: "Incorrect password" };
       }
@@ -54,6 +57,8 @@ export class AdminRepo {
       
       return { status: 200, message: "Login Successful", token: token };
     } catch (error) {
+      console.log(error);
+      
       return { status: 500, message: "Internal Server error" };
     }
   };
@@ -61,14 +66,14 @@ export class AdminRepo {
   //TODO: Create HR
   async createHr(email: string, password: string){
     try {
-      const existingHr = await employeeModel.findOne({ email });
+      const existingHr = await userModel.findOne({ email });
       if (existingHr) {
         return { status: 409, message: `User Already Exist with id ${email}` };
       }
       const hashedPassword = await bcrypt.hash(password, 10);
    //   console.log(hashedPassword);
       
-      const newHr = new employeeModel({
+      const newHr = new userModel({
         email,
         password: hashedPassword,
       });
