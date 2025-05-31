@@ -1,8 +1,5 @@
 import { OrganizationController } from './../orgnization/organization.controller';
 import { Container } from "inversify";
-import { AdminController } from "../admin/admin.controller";
-import { AdminService } from "../admin/admin.service";
-import { AdminRepo } from "../admin/admin.repo";
 import {TYPES} from "../inversify/type.inversify"
 import { DeptController } from "../department/departmet.controller";
 import { DeptService } from "../department/department.service";
@@ -29,11 +26,6 @@ import { AddressRepo } from '../address/address.repo';
 import { AddressService } from '../address/address.service';
 
 const container = new Container();
-
-//*Admin
-container.bind<AdminController>(TYPES.AdminController).to(AdminController);
-container.bind<AdminService>(TYPES.AdminService).to(AdminService);
-container.bind<AdminRepo>(TYPES.AdminRepo).to(AdminRepo);
 
 container.bind<AuthController>(TYPES.AuthController).to(AuthController);
 container.bind<AuthService>(TYPES.AuthService).to(AuthService);

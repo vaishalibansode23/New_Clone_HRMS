@@ -1,16 +1,17 @@
 import { inject } from 'inversify';
 import { TYPES } from '../inversify/type.inversify';
 import { OrganizationService } from './organization.service';
-import { httpPost, httpGet, httpPatch, httpDelete } from 'inversify-express-utils';
+import { httpPost, httpGet, httpPatch, httpDelete, controller } from 'inversify-express-utils';
 import { validateDto } from '../middleware/validateDto.middleware';
 import { OrganizationDto } from './organization.dto';
 import { Request, Response } from 'express';
 
+@controller("/api/organization")
 export class OrganizationController{
     constructor(@inject(TYPES.OrganizationService) private organizationService: OrganizationService) {}
 
   //todo : Create Organization
-  @httpPost("/create/organization", validateDto(OrganizationDto))
+  @httpPost("/create", validateDto(OrganizationDto))
   async createOrganization(req: Request, res: Response) {
     try {
       const { organizationName, location } = req.body;
@@ -25,7 +26,7 @@ export class OrganizationController{
   }
 
   //todo:Get All Organizations
-  @httpGet('/getall/organization')
+  @httpGet('/getall')
  async gelAllOrganization(req: Request, res: Response)
   {
     try {
@@ -37,7 +38,7 @@ export class OrganizationController{
   }
 
   //todo:Get Organization By Id
-  @httpGet('/getbyid/organization/:id')
+  @httpGet('/getbyid/:id')
   async getOneOrganization(req: Request, res: Response)
   {
     try {
@@ -50,7 +51,7 @@ export class OrganizationController{
   }
 
   //todo:Update Organization
-  @httpPatch('/update/organization/:id')
+  @httpPatch('/update/:id')
   async updateOrganization(req: Request, res: Response)
   {
     try {
@@ -64,7 +65,7 @@ export class OrganizationController{
   }
 
   //todo:Delete Organization
-  @httpDelete('/delete/organization')
+  @httpDelete('/delete/:id')
   async deleteOrganization(req: Request, res: Response)
   {
       try {

@@ -1,7 +1,8 @@
-import { inject } from "inversify";
+import { inject, injectable } from "inversify";
 import { OrganizationRepo } from "./organization.repo";
 import { TYPES } from "../inversify/type.inversify";
 
+@injectable()
 export class OrganizationService{
     constructor(@inject(TYPES.OrganizationRepo) private organizationRepo: OrganizationRepo) {}
   
