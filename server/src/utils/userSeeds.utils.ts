@@ -1,4 +1,3 @@
-
 import bcrypt from "bcryptjs";
 import { userModel } from "../users/user.model";
 
@@ -19,4 +18,3 @@ export const registerUser = async () => {
     console.log(error);
   }
 };
-// registerUser();

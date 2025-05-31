@@ -28,8 +28,6 @@ import { OrganizationController } from "../orgnization/organization.controller";
 
 const container = new Container();
 
-
-
 container.bind<AuthController>(TYPES.AuthController).to(AuthController);
 container.bind<AuthService>(TYPES.AuthService).to(AuthService);
 container.bind<AuthRepo>(TYPES.AuthRepo).to(AuthRepo);
