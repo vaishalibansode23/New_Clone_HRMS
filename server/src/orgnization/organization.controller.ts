@@ -5,16 +5,21 @@ import { httpPost, httpGet, httpPatch, httpDelete, controller } from 'inversify-
 import { validateDto } from '../middleware/validateDto.middleware';
 import { OrganizationDto } from './organization.dto';
 import { Request, Response } from 'express';
+import { authMiddleware } from '../middleware/auth.middleware';
+import { roleWiseAuthrization } from '../middleware/roleWiseAuthrization.middleware';
 
-@controller("/api/organization")
+@controller('/api/organization')
 export class OrganizationController{
     constructor(@inject(TYPES.OrganizationService) private organizationService: OrganizationService) {}
 
   //todo : Create Organization
-  @httpPost("/create", validateDto(OrganizationDto))
+  @httpPost('/create', validateDto(OrganizationDto),authMiddleware,roleWiseAuthrization('admin', 'admin-hr'))
   async createOrganization(req: Request, res: Response) {
     try {
+      console.log("in cpntroller");
       const { organizationName, location } = req.body;
+      console.log("Organization Name:", organizationName);
+      
       const org = await this.organizationService.createOrganization(
         organizationName,
         location
@@ -26,7 +31,7 @@ export class OrganizationController{
   }
 
   //todo:Get All Organizations
-  @httpGet('/getall')
+  @httpGet('/getall',authMiddleware,roleWiseAuthrization('admin', 'admin-hr'))
  async gelAllOrganization(req: Request, res: Response)
   {
     try {
@@ -38,7 +43,7 @@ export class OrganizationController{
   }
 
   //todo:Get Organization By Id
-  @httpGet('/getbyid/:id')
+  @httpGet('/getbyid/:id',authMiddleware,roleWiseAuthrization('admin', 'admin-hr'))
   async getOneOrganization(req: Request, res: Response)
   {
     try {
@@ -51,7 +56,7 @@ export class OrganizationController{
   }
 
   //todo:Update Organization
-  @httpPatch('/update/:id')
+  @httpPatch('/update/:id',authMiddleware,roleWiseAuthrization('admin', 'admin-hr'))
   async updateOrganization(req: Request, res: Response)
   {
     try {
@@ -65,13 +70,13 @@ export class OrganizationController{
   }
 
   //todo:Delete Organization
-  @httpDelete('/delete/:id')
+  @httpDelete('/delete/:id',authMiddleware,roleWiseAuthrization('admin', 'admin-hr'))
   async deleteOrganization(req: Request, res: Response)
   {
       try {
         const {orgId}=req.params;
         const deletedOrg=await this.organizationService.deleteOrganization(orgId);
-        //res.status(deletedOrg.code).json({message:deletedOrg.message});
+        res.status(deletedOrg.code).json({message:deletedOrg.message});
       } catch (error) {
         res.status(500).json({message:'Internal Server Error'});
       }

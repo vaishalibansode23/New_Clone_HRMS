@@ -8,24 +8,25 @@ import { roleWiseAuthrization } from "../middleware/roleWiseAuthrization.middlew
 import { validateDto } from '../middleware/validateDto.middleware';
 import { ShiftDto } from "./shift.dto";
 
-@controller('/shift')
+@controller('/api/shift')
 export class ShiftController{
 
     constructor(@inject(TYPES.ShiftService) private shiftService:ShiftService){}
      //todo : Create Shift
-  @httpPost('/create/shift',validateDto(ShiftDto),authMiddleware,roleWiseAuthrization('admin','admin-hr'))
+  @httpPost('/create',validateDto(ShiftDto),authMiddleware,roleWiseAuthrization('admin','admin-hr'))
   async createShift(req:Request,res:Response)
   {
     try {
       const {shiftName,time}=req.body;
       const shift=await this.shiftService.createShift(shiftName,time);
+      res.status(201).json({message:'Success',data:shift});
     } catch (error) {
-      
+      res.status(500).json({message:'Internal Server Error'});
     }
   }
 
   //todo:Get All Shift
-  @httpGet('/getall/shift',authMiddleware,roleWiseAuthrization('admin','admin-hr'))
+  @httpGet('/getall',authMiddleware,roleWiseAuthrization('admin','admin-hr'))
  async gelAllShift(req: Request, res: Response)
   {
     try {
@@ -37,7 +38,7 @@ export class ShiftController{
   }
 
   //todo:Get Shift By Id
-  @httpGet('/getbyid/shift/:id',authMiddleware,roleWiseAuthrization('admin','admin-hr'))
+  @httpGet('/getbyid/:id',authMiddleware,roleWiseAuthrization('admin','admin-hr'))
   async getOneShift(req: Request, res: Response)
   {
     try {
@@ -49,7 +50,7 @@ export class ShiftController{
     }
   }
   //todo:Update Shift
-  @httpPatch('/update/shift/:id',authMiddleware,roleWiseAuthrization('admin','admin-hr'))
+  @httpPatch('/update/:id',authMiddleware,roleWiseAuthrization('admin','admin-hr'))
   async updateShift(req: Request, res: Response)
   {
     try {
@@ -63,7 +64,7 @@ export class ShiftController{
   }
 
   //todo:Delete Shift
-  @httpDelete('/delete/shift/:id',authMiddleware,roleWiseAuthrization('admin','admin-hr'))
+  @httpDelete('/delete/:id',authMiddleware,roleWiseAuthrization('admin','admin-hr'))
   async deleteShift(req: Request, res: Response)
   {
       try {

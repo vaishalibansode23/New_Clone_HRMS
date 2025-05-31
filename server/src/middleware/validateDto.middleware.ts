@@ -12,7 +12,8 @@ export const validateDto=
         {
             return res.status(400).json({message:'Validation Failed'});
         }
-
+        console.log("in middleware");
+        
         req.body=rowData;
         next();
     }

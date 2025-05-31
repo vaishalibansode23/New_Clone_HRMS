@@ -17,30 +17,49 @@ export class AuthController{
       const { email, password } = req.body;
       console.log(email,password);
       const user = await this.authService.login(email, password);
-       const jwtToken=`${user.token}`;
-        res.cookie("token", jwtToken, {
-        httpOnly: true,
-        secure: false,           
-        //sameSite: "Lax", 
-        maxAge: 24 * 60 * 60 * 1000 
-          });
-      console.log(jwtToken);
+
+      const accessToken = user.accessToken;  
+      const refreshToken = user.refreshToken;
+
+      res.cookie("refreshToken", refreshToken, {
+      httpOnly: true,
+      secure: /*process.env.NODE_ENV === "production"*/false,
+      //sameSite: "Strict",
+      maxAge: 7 * 24 * 60 * 60 * 1000, // 7 days
+      });
+      //  const jwtAccessToken=`${user.accessToken}`;
+      //   res.cookie("token", jwtAccessToken, {
+      //   httpOnly: true,
+      //   secure: false,           
+      //   //sameSite: "Lax", 
+      //   maxAge: 24 * 60 * 60 * 1000 
+      //     });
+      // console.log(jwtAccessToken);
       console.log(user.role);
-    //   if(user.role === 'Admin')
-    //   {
-    //      return res.render("adminDashboard",{
-    //   adminEmail: "vaishaliinterglade@gmail.com",
-    // })
-    //   }
-    //   console.log("admin response")
       return res
         .status(user.status)
-        .json({ message: user.message, token: user.token });
+        .json({ message: user.message, accessToken: user.accessToken , refreshToken:user.refreshToken,role:user.role});
     } catch (error) {
       console.log(error)
       res.status(500).json({ message: "Internal Server Error" });
     }
   }
+  //todo:Refresh Token
+  @httpPost("/refresh-token")
+async refreshToken(req: Request, res: Response) {
+  const refreshToken = req.cookies.refreshToken;
+  try {
+        if (!refreshToken) {
+    return res.status(401).json({ message: "Refresh token missing" });
+  }
+   const newAccessToken=await this.authService.newAccessToken(refreshToken);
+   res.status(newAccessToken.status).json({message:newAccessToken.message,accessToken:newAccessToken.token});
+  } 
+  catch (error) {
+    res.status(500).json({message:'Internal Server Error'});
+  } 
+}
+
 
   //todo:Logout User
    @httpGet("/logout", authMiddleware)

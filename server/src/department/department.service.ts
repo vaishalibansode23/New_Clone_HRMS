@@ -22,12 +22,12 @@ deleteDepartment = async (deptId: string) =>{
   }
 
   createDepartment = async (
-    organizationName: string,
+    organizationId: string,
     deptType: string,
     deptName: string
   ) => {
     return await this.deptRepo.createDepartment(
-      organizationName,
+      organizationId,
       deptType,
       deptName
     );

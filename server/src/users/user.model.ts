@@ -42,4 +42,4 @@ export const userSchema = new Schema<user>({
     addressId: {type: mongoose.Schema.Types.ObjectId, ref: "Address"},
 });
 
-export const userModel = mongoose.model<user>('employee', userSchema);
+export const userModel = mongoose.model<user>('User', userSchema);

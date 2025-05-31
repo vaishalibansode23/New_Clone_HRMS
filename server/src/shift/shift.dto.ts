@@ -1,9 +1,13 @@
-import { IsString } from "class-validator";
+import { IsEmpty, IsEnum, IsNotEmpty, IsOptional, IsString } from "class-validator";
 
 export class ShiftDto{
-    @IsString()
+    
+    @IsOptional()
+    @IsEnum(['General','morning', 'evening', 'night'])
+    @IsString({each: true})
     shiftName?:string;
 
     @IsString()
+    @IsOptional()
     time?:string
 }
