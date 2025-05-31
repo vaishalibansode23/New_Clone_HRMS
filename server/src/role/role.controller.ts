@@ -13,12 +13,12 @@ export class RoleController{
     constructor(@inject(TYPES.RoleService) private roleService:RoleService){}
 
     //todo : Create Role
-      @httpPost("/create/role", validateDto(RoleDto),authMiddleware,roleWiseAuthrization('admin','admin-hr'))
+      @httpPost("/api/create", validateDto(RoleDto),authMiddleware,roleWiseAuthrization('admin','admin-hr'))
       async createRole(req: Request, res: Response) {
         try {
-          const { departmentName , roleName } = req.body;
+          const { deptId , roleName } = req.body;
           const role=await this.roleService.createRole(
-            departmentName,roleName
+            deptId,roleName
           );
           res.status(201).json({message:'Success',data:role});
         } catch (error) {
@@ -27,7 +27,7 @@ export class RoleController{
       }
     
       //todo:Get All Role
-      @httpGet('/getall/role',authMiddleware,roleWiseAuthrization('admin','admin-hr'))
+      @httpGet('/getall',authMiddleware,roleWiseAuthrization('admin','admin-hr'))
      async gelAllRole(req: Request, res: Response)
       {
         try {
@@ -39,7 +39,7 @@ export class RoleController{
       }
     
       //todo:Get Role By Id
-      @httpGet('/getbyid/role/:id',authMiddleware,roleWiseAuthrization('admin','admin-hr'))
+      @httpGet('/getbyid/:id',authMiddleware,roleWiseAuthrization('admin','admin-hr'))
       async getOneRole(req: Request, res: Response)
       {
         try {
@@ -52,7 +52,7 @@ export class RoleController{
       }
     
        //todo:Update Role
-      @httpPatch('/update/role/:id',authMiddleware,roleWiseAuthrization('admin','admin-hr'))
+      @httpPatch('/update/:id',authMiddleware,roleWiseAuthrization('admin','admin-hr'))
       async updateRole(req: Request, res: Response)
       {
         try {
@@ -66,7 +66,7 @@ export class RoleController{
       }
     
       //todo:Delete Role
-      @httpDelete('/delete/role/:id',authMiddleware,roleWiseAuthrization('admin','admin-hr'))
+      @httpDelete('/delete/:id',authMiddleware,roleWiseAuthrization('admin','admin-hr'))
       async deleteRole(req: Request, res: Response)
       {
           try {

@@ -19,7 +19,7 @@ export interface user {
 }
 
 export const userSchema = new Schema<user>({
-    empId: {type: String, unique: true, required: true},
+    empId: {type: String, unique: true, required: false},
     firstName: { type: String },
     middleName: {type: String},
     lastName: {type: String},
@@ -31,9 +31,9 @@ export const userSchema = new Schema<user>({
     role: {type: String, enum:['admin', 'admin-hr', 'jr-hr', 'employee']},
     email: { type: String, required: true, unique: true },
     password: { type: String, required: true },
-    documentId: {type: mongoose.Schema.Types.ObjectId, ref: "Documentation", required: true},
-    organizationId: {type: mongoose.Schema.Types.ObjectId, ref: "Organization", required: true},
-    addressId: {type: mongoose.Schema.Types.ObjectId, ref: "Address", required: true},
+    documentId: {type: mongoose.Schema.Types.ObjectId, ref: "Documentation", required: false},
+    organizationId: {type: mongoose.Schema.Types.ObjectId, ref: "Organization", required: false},
+    addressId: {type: mongoose.Schema.Types.ObjectId, ref: "Address", required: false},
 });
 
-export const userModel = mongoose.model<user>('employee', userSchema);
+export const userModel = mongoose.model<user>('User', userSchema);

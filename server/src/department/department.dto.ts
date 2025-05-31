@@ -6,5 +6,8 @@ export class DeptDto{
     organizationId?:string;
 
     @IsString()
+    deptType?:string;
+    
+    @IsString()
     deptName?:string
 };

@@ -33,7 +33,7 @@ export class UserRepo {
 
       let document_id;
       let address_Id;
-      if(status !== 'admin' || status !== 'admin-hr'){
+      if(role !== 'admin'){
       //* This method call the documentationRepo method for fetching document id
       const document = await this.documentationRepo.saveDocument(req);
       document_id= document._id;

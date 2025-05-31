@@ -1,8 +1,5 @@
-import { OrganizationController } from './../orgnization/organization.controller';
+
 import { Container } from "inversify";
-import { AdminController } from "../admin/admin.controller";
-import { AdminService } from "../admin/admin.service";
-import { AdminRepo } from "../admin/admin.repo";
 import {TYPES} from "../inversify/type.inversify"
 import { DeptController } from "../department/departmet.controller";
 import { DeptService } from "../department/department.service";
@@ -27,13 +24,11 @@ import { DocumentationRepo } from '../documentation/documentation.repo';
 import { AddressController } from '../address/address.controller';
 import { AddressRepo } from '../address/address.repo';
 import { AddressService } from '../address/address.service';
+import { OrganizationController } from "../orgnization/organization.controller";
 
 const container = new Container();
 
-//*Admin
-container.bind<AdminController>(TYPES.AdminController).to(AdminController);
-container.bind<AdminService>(TYPES.AdminService).to(AdminService);
-container.bind<AdminRepo>(TYPES.AdminRepo).to(AdminRepo);
+
 
 container.bind<AuthController>(TYPES.AuthController).to(AuthController);
 container.bind<AuthService>(TYPES.AuthService).to(AuthService);
@@ -51,6 +46,7 @@ container.bind<RoleRepo>(TYPES.RoleRepo).to(RoleRepo);
 container.bind<ShiftController>(TYPES.ShiftController).to(ShiftController);
 container.bind<ShiftService>(TYPES.ShiftService).to(ShiftService);
 container.bind<ShiftRepo>(TYPES.ShiftRepo).to(ShiftRepo);
+
 //*Employee
 container.bind<UserController>(TYPES.UserController).to(UserController);
 container.bind<UserService>(TYPES.UserService).to(UserService);

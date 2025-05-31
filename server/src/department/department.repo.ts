@@ -4,17 +4,17 @@ import { Dept } from "./department.model";
 
 @injectable()
 export class DeptRepo{
-createDepartment = async (organizationName: string, deptType: string, deptName: string) =>{
+createDepartment = async (organizationId: string, deptType: string, deptName: string) =>{
         try {
-            const isExist=await Organization.findById({_id:organizationName});
+            const isExist=await Organization.findById({_id:organizationId});
             if(isExist)
             {
                 const newDept=new Dept({
                     organizationId:isExist._id,
                     deptType,deptName
                 });
-                return await newDept.save();
-                //return {status:201,message:'Success'};
+                const dept= await newDept.save();
+                return {status:201,message:'Success',data:dept};
             }
         } catch (error) {
              return {status:500,message:'Internal Server Error',error}
