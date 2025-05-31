@@ -16,9 +16,9 @@ constructor(@inject(TYPES.DeptService) private deptService:DeptService){}
   @httpPost("/create", validateDto(DeptDto),authMiddleware,roleWiseAuthrization('admin','admin-hr'))
   async createDepartment(req: Request, res: Response) {
     try {
-      const { organizationName, deptType, deptName } = req.body;
+      const { organizationId, deptType, deptName } = req.body;
       const dept=await this.deptService.createDepartment(
-        organizationName,
+        organizationId,
         deptType,
         deptName
       );
@@ -29,7 +29,7 @@ constructor(@inject(TYPES.DeptService) private deptService:DeptService){}
   }
 
   //todo:Get All Departments
-  @httpGet('/getall/department',authMiddleware,roleWiseAuthrization('admin','admin-hr'))
+  @httpGet('/getall',authMiddleware,roleWiseAuthrization('admin','admin-hr'))
  async gelAllDepartments(req: Request, res: Response)
   {
     try {
@@ -41,7 +41,7 @@ constructor(@inject(TYPES.DeptService) private deptService:DeptService){}
   }
 
   //todo:Get Department By Id
-  @httpGet('/getbyid/department/:id',authMiddleware,roleWiseAuthrization('admin','admin-hr'))
+  @httpGet('/getbyid/:id',authMiddleware,roleWiseAuthrization('admin','admin-hr'))
   async getOneDepartment(req: Request, res: Response)
   {
     try {
@@ -54,7 +54,7 @@ constructor(@inject(TYPES.DeptService) private deptService:DeptService){}
   }
 
   //todo:Update Department
-  @httpPatch('/update/department/:id',authMiddleware,roleWiseAuthrization('admin','admin-hr'))
+  @httpPatch('/update/:id',authMiddleware,roleWiseAuthrization('admin','admin-hr'))
   async updateDepartment(req: Request, res: Response)
   {
     try {
@@ -68,7 +68,7 @@ constructor(@inject(TYPES.DeptService) private deptService:DeptService){}
   }
 
   //todo:Delete Department
-  @httpDelete('/delete/department/:id',authMiddleware,roleWiseAuthrization('admin','admin-hr'))
+  @httpDelete('/delete/:id',authMiddleware,roleWiseAuthrization('admin','admin-hr'))
   async deleteDepartment(req: Request, res: Response)
   {
       try {

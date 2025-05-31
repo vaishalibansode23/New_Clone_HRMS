@@ -13,8 +13,8 @@ export class RoleRepo{
                         deptId:isExist._id,
                         roleName
                     });
-                    return await newRole.save();
-                    //return {status:201,message:'Success'};
+                    const role=await newRole.save();
+                    return {status:201,message:'Success',data:role};
                 }
             } catch (error) {
                  return {status:500,message:'Internal Server Error',error}

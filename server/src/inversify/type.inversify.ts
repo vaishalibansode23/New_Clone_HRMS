@@ -1,7 +1,5 @@
 export const TYPES = {
-    AdminController: Symbol.for("AdminController"),
-    AdminService: Symbol.for("AdminService"),
-    AdminRepo: Symbol.for("AdminRepo"),
+    
 
     AuthController:Symbol.for('AuthController'),
     AuthService:Symbol.for('AuthService'),
@@ -23,6 +21,7 @@ export const TYPES = {
     ShiftController:Symbol.for('ShiftController'),
     ShiftService:Symbol.for('ShiftService'),
     ShiftRepo:Symbol.for('ShiftRepo') , 
+    
     UserController: Symbol.for("UserController"),
     UserService: Symbol.for("UserService"),
     UserRepo: Symbol.for("UserRepo"),
