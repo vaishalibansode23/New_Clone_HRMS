@@ -38,4 +38,13 @@ export const TYPES = {
     AddressService:Symbol.for('AddressService'),
     AddressRepo:Symbol.for('AddressRepo'),
 
+    TeamController:Symbol.for('TeamController'),
+    TeamService:Symbol.for('TeamService'),
+    TeamRepo:Symbol.for('TeamRepo'),
+
+    AttendanceController:Symbol.for('AttendanceController'),
+    AttendanceService:Symbol.for('AttendanceService'),
+    AttendanceRepo:Symbol.for('AttendanceRepo'),
+    
+
 }

@@ -8,12 +8,12 @@ import { Request ,Response } from "express";
 import { authMiddleware } from "../middleware/auth.middleware";
 import { roleWiseAuthrization } from "../middleware/roleWiseAuthrization.middleware";
 
-@controller('/dept')
+@controller('/api/dept')
 export class DeptController{
 constructor(@inject(TYPES.DeptService) private deptService:DeptService){}
 
 //todo : Create DepartMent
-  @httpPost("/create", validateDto(DeptDto),authMiddleware,roleWiseAuthrization('admin','admin-hr'))
+  @httpPost("/create", validateDto(DeptDto),/*authMiddleware,roleWiseAuthrization('admin','admin-hr')*/)
   async createDepartment(req: Request, res: Response) {
     try {
       const { organizationId, deptType, deptName } = req.body;
@@ -29,7 +29,7 @@ constructor(@inject(TYPES.DeptService) private deptService:DeptService){}
   }
 
   //todo:Get All Departments
-  @httpGet('/getall',authMiddleware,roleWiseAuthrization('admin','admin-hr'))
+  @httpGet('/getall',/*authMiddleware,roleWiseAuthrization('admin','admin-hr')*/)
  async gelAllDepartments(req: Request, res: Response)
   {
     try {

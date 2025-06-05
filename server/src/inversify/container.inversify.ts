@@ -25,6 +25,12 @@ import { AddressController } from '../address/address.controller';
 import { AddressRepo } from '../address/address.repo';
 import { AddressService } from '../address/address.service';
 import { OrganizationController } from "../orgnization/organization.controller";
+import { TeamController } from "../team/team.controller";
+import { TeamService } from "../team/team.service";
+import { TeamRepo } from "../team/team.repo";
+import { AttendanceController } from "../attendance/attendance.controller";
+import { AttendanceService } from "../attendance/attendance.service";
+import { AttendanceRepo } from "../attendance/attendance.repo";
 
 const container = new Container();
 
@@ -64,6 +70,16 @@ container.bind<DocumentationRepo>(TYPES.DocumentationRepo).to(DocumentationRepo)
 container.bind<AddressController>(TYPES.AddressController).to(AddressController);
 container.bind<AddressService>(TYPES.AddressService).to(AddressService);
 container.bind<AddressRepo>(TYPES.AddressRepo).to(AddressRepo)
+
+//*Team
+container.bind<TeamController>(TYPES.TeamController).to(TeamController);
+container.bind<TeamService>(TYPES.TeamService).to(TeamService);
+container.bind<TeamRepo>(TYPES.TeamRepo).to(TeamRepo)
+
+//*Attendance
+container.bind<AttendanceController>(TYPES.AttendanceController).to(AttendanceController);
+container.bind<AttendanceService>(TYPES.AttendanceService).to(AttendanceService);
+container.bind<AttendanceRepo>(TYPES.AttendanceRepo).to(AttendanceRepo)
 
 
 export { container };

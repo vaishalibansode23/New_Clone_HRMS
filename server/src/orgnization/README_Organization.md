@@ -2,12 +2,24 @@
 
 ## Create Organization
 
-**POST** `/api/organization/create`
+**Endpoint:**  
+`POST /api/organization/create`
 
-Creates a new organization.
+**Description:**  
+Creates a new organization with the provided name and location.
+
+---
 
 ### Request Body
 
+Send a JSON object with the following fields:
+
+| Field             | Type   | Required | Description                  |
+|-------------------|--------|----------|------------------------------|
+| organizationName  | string | Yes      | Name of the organization     |
+| location          | string | Yes      | Location of the organization |
+
+**Example:**
 ```json
 {
   "organizationName": "Acme Corp",
@@ -15,20 +27,37 @@ Creates a new organization.
 }
 ```
 
-### Responses
+---
 
-- **201 Success**
+### Response
+
+- **Success (201):**
   ```json
-  { "message": "Success" }
-  ```
-- **400 Validation Error**
-  ```json
-  { "message": "Validation error message" }
-  ```
-- **500 Internal Server Error**
-  ```json
-  { "message": "Internal Server Error" }
+  {
+    "message": "Success"
+  }
   ```
 
-**Note:**  
-Both fields are required. Uses DTO validation.
+- **Validation Error (400):**
+  ```json
+  {
+    "message": "Validation error message"
+  }
+  ```
+
+- **Internal Server Error (500):**
+  ```json
+  {
+    "message": "Internal Server Error"
+  }
+  ```
+
+---
+
+### Notes
+
+- Both `organizationName` and `location` are required fields.
+- The endpoint uses DTO validation middleware.
+- On success, the organization is created and a success message is returned.
+
+---

@@ -24,8 +24,33 @@ export class UserService{
             return result;
     }
 
-     //TODO: Service for HR creation
-      async createHr(email:string){
+    
+    //TODO: Get all employee
+    async getAllEmp(){
+      const result = await this.userRepo.getAllEmp();
+      return result;
+    }
+
+    //TODO: Get by id
+    async getEmpById(empId: string){
+      const result = await this.userRepo.getEmpById(empId);
+      return result;
+    }
+
+    //TODO: Emp delete by id
+    async empDeleteById(empId: string){
+      const result = await this.userRepo.empDeleteById(empId);
+      return result;
+    }
+
+    //TODO: Update employee
+     async updateEmployee(empId: string, req: Request){
+      const result = await this.userRepo.updateEmployee(empId, req);
+      return result;
+    }
+
+    //TODO: Service for HR creation
+    async createHr(email:string){
         const generatedPassword = Math.random().toString(36).slice(-8);
         const result = await this.userRepo.createHr(email, generatedPassword);
         if(result.status === 201) {

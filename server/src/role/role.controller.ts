@@ -8,12 +8,12 @@ import { Request,Response } from "express";
 import { authMiddleware } from "../middleware/auth.middleware";
 import { roleWiseAuthrization } from "../middleware/roleWiseAuthrization.middleware";
 
-@controller('/role')
+@controller('/api/role')
 export class RoleController{
     constructor(@inject(TYPES.RoleService) private roleService:RoleService){}
 
     //todo : Create Role
-      @httpPost("/api/create", validateDto(RoleDto),authMiddleware,roleWiseAuthrization('admin','admin-hr'))
+      @httpPost("/create", validateDto(RoleDto),authMiddleware,roleWiseAuthrization('admin','admin-hr'))
       async createRole(req: Request, res: Response) {
         try {
           const { deptId , roleName } = req.body;
