@@ -1,3 +1,6 @@
+import { TeamRepo } from "../team/team.repo";
+import { TeamController } from "../team/team.controller";
+
 export const TYPES = {
     
 
@@ -38,9 +41,9 @@ export const TYPES = {
     AddressService:Symbol.for('AddressService'),
     AddressRepo:Symbol.for('AddressRepo'),
 
-    TeamController:Symbol.for('TeamController'),
-    TeamService:Symbol.for('TeamService'),
-    TeamRepo:Symbol.for('TeamRepo'),
+    // TeamController:Symbol.for('TeamController'),
+    // TeamService:Symbol.for('TeamService'),
+    // TeamRepo:Symbol.for('TeamRepo'),
 
     AttendanceController:Symbol.for('AttendanceController'),
     AttendanceService:Symbol.for('AttendanceService'),
@@ -53,5 +56,12 @@ export const TYPES = {
     AssetController:Symbol.for('AssetController'),
     AssetService:Symbol.for('AssetService'),
     AssetRepo:Symbol.for('AssetRepo'),
+    TeamController: Symbol.for("TeamController"),
+    TeamService: Symbol.for("TeamService"),
+    TeamRepo: Symbol.for("TeamRepo"),
+
+    LeaveController:Symbol.for("LeaveController"),
+    LeaveService:Symbol.for("LeaveService"),
+    LeaveRepo:Symbol.for("LeaveRepo"),
 
 }

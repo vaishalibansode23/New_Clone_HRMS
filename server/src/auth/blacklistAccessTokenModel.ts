@@ -1,6 +1,6 @@
 import mongoose from "mongoose";
  const blacklistSchema=new mongoose.Schema({
-    token:{
+    accessToken:{
         type:String,
         required:true,
         unique:true
@@ -8,10 +8,8 @@ import mongoose from "mongoose";
    createdAt: {
     type: Date,
     default: Date.now,
-    expires: 25200 
+    expires: 32400 // 9 hours in seconds
   }
  });
-
- //blacklistSchema.index({ createdAt: 1 }, { expireAfterSeconds: 300 });
 
  export const blacklistModel=mongoose.model("blacklistModel",blacklistSchema);

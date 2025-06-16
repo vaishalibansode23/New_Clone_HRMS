@@ -1,14 +1,17 @@
 import { injectable } from "inversify";
 import { Organization } from "./orgnization.model";
+import { ParsedQs } from "qs";
+import { queryBuilder } from "../utils/pagination.utils";
 
 @injectable()
 export class OrganizationRepo{
 
     deleteOrganization = async(orgId: string) =>{
           try {
-                    const deletedOrg=await Organization.findByIdAndDelete({_id:orgId});
+                    const deletedOrg=await Organization.findById({_id:orgId});
                     if(deletedOrg)
                     {
+                        await deletedOrg.deleteOne();
                           return {code:204,message:'deleted Successfully'};
                     }
                     return {code:404,message:'Organization not exist'};
@@ -42,13 +45,21 @@ export class OrganizationRepo{
                     return {code:500,message:"Internal Server Error"};
           }
         }
-        gelAllOrganization = async () =>{
+        gelAllOrganization = async (query:ParsedQs) =>{
           try {
-                    const organizations=await Organization.find();
-                    return {code:200,data:organizations};
-          } catch (error) {
-                    return {code:500,message:"Internal Server Error",error};
-          }
+                       const paginatedData = await queryBuilder(Organization, query, {
+                        searchFields: ["location", "organizationName"],
+                        filters: {},
+                        sort: query.sort as string,
+                        allowedSortFields: ["location", "organizationName"],
+                        defaultSort: "organizationName",
+                        page: Number(query.page),
+                        limit: Number(query.limit),
+                        });
+                        return {data:paginatedData.data,meta:paginatedData.meta}
+                    } catch (error) {
+                      return { status: 500, message: "Internal Server Error" };
+                    }
         }
     
          createOrganization = async (organizationName:string,location:string) => {

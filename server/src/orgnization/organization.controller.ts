@@ -37,15 +37,15 @@ export class OrganizationController{
  async gelAllOrganization(req: Request, res: Response)
   {
     try {
-            const organizations=await this.organizationService.gelAllOrganization();
-            res.status(organizations.code).json({data:organizations.data});
+            const organizations=await this.organizationService.gelAllOrganization(req.query);
+            res.status(200).json({ message: 'Getting all records', data: organizations.data, meta: organizations.meta });  
     } catch (error) {
           res.status(500).json({message:'Internal Server Error'});
     }
   }
 
   //todo:Get Organization By Id
-  @httpGet('/getbyid/:id',authMiddleware,roleWiseAuthrization('admin', 'admin-hr'))
+  @httpGet('/getbyid/:id'/*,authMiddleware,roleWiseAuthrization('admin','admin-hr')*/)
   async getOneOrganization(req: Request, res: Response)
   {
     try {
@@ -58,7 +58,7 @@ export class OrganizationController{
   }
 
   //todo:Update Organization
-  @httpPatch('/update/:id',authMiddleware,roleWiseAuthrization('admin', 'admin-hr'))
+  @httpPatch('/update/:id'/*,authMiddleware,roleWiseAuthrization('admin','admin-hr')*/)
   async updateOrganization(req: Request, res: Response)
   {
     try {
@@ -72,7 +72,7 @@ export class OrganizationController{
   }
 
   //todo:Delete Organization
-  @httpDelete('/delete/:id',authMiddleware,roleWiseAuthrization('admin', 'admin-hr'))
+  @httpDelete('/delete/:id'/*,authMiddleware,roleWiseAuthrization('admin','admin-hr')*/)
   async deleteOrganization(req: Request, res: Response)
   {
       try {

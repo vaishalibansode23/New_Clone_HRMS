@@ -1,4 +1,5 @@
 import mongoose from "mongoose";
+import { Role } from "../designation/designation.model";
 
 interface IDept{
     organizationId:mongoose.Schema.Types.ObjectId,
@@ -27,6 +28,12 @@ const deptSchema=new mongoose.Schema<IDept>({
             type:Date,
             default:Date.now
         }
+},{timestamps:true});
+
+deptSchema.pre('deleteOne', { document: true, query: false }, async function (next) {
+  const depId = this._id;
+  await Role.deleteMany({ department: depId });
+  next();
 });
 
 export const Dept=mongoose.model('Dept',deptSchema);

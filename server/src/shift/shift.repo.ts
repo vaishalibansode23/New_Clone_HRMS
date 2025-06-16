@@ -1,10 +1,29 @@
 import { injectable } from "inversify";
 import { Dept } from "../department/department.model";
-import { Role } from "../role/role.model";
+import { Role } from "../designation/designation.model";
 import { Shift } from "./shift.model";
+import { ParsedQs } from "qs";
+import { queryBuilder } from "../utils/pagination.utils";
+import { shiftRequestModel } from "./shiftRequest.model";
 
 @injectable()
 export class ShiftRepo{
+  doShiftRequest = async (empId: string, deptName: string, empName: string, oldShift: string, newShift: string, description: string) =>{
+    try {
+          const newShiftRequest=new shiftRequestModel({
+            empId,
+            empName,
+            deptName,
+            oldShift,
+            newShift,
+            description
+          });
+          const data=await newShiftRequest.save();
+          return {statusCode:200,message:'Successfully applied for shift change request',data:data};
+    } catch (error) {
+      return {statusCode:500,message:'Internal Server Error'};
+    }
+  }
     
       createShift = async(shiftName: string, time: string) =>{
           try {
@@ -19,10 +38,18 @@ export class ShiftRepo{
           }
         }
     
-        gelAllShift  = async() =>{
-        try {
-                    const shifts=await Shift.find();
-                    return {code:200,data:shifts};
+        gelAllShift  = async (query:ParsedQs) =>{
+        try { 
+                    
+                    const paginatedData = await queryBuilder(Shift, query, {
+                     searchFields: ["time", "shiftName"],
+                     sort: query.sort as string,
+                     allowedSortFields: ["time", "shiftName"],
+                     defaultSort: "time",
+                     page: Number(query.page),
+                     limit: Number(query.limit),
+                     });
+                     return {data:paginatedData.data,meta:paginatedData.meta}
           } catch (error) {
                     return {code:500,message:"Internal Server Error",error};
           }

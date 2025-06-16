@@ -1,4 +1,5 @@
 import mongoose from "mongoose"
+import { userModel } from "../users/user.model";
 
 interface IShift{
     shiftName:string,
@@ -17,11 +18,19 @@ const shiftSchema=new mongoose.Schema<IShift>({
     },
     time:{
         type:String,
-        enum:['9 to 6','10 to 7','11 to 8','12 to 9'],
-        default:'9 to 6',
+        enum:['09 to 06','10 to 07','11 to 08','12 to 09'],
+        default:'09 to 06',
         required:true,
         unique:true,
     }
+});
+
+shiftSchema.pre('findOneAndDelete', async function (next) {
+  const shift = await this.model.findOne(this.getFilter());
+  if (shift && shift.employee) {
+    await userModel.deleteMany({ _id: shift.employee });
+  }
+  next();
 });
 
 export const Shift=mongoose.model('Shift',shiftSchema);

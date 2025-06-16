@@ -2,7 +2,7 @@ import { IsMongoId, IsString } from "class-validator";
 
 export class RoleDto{
     @IsMongoId()
-    deptId?:string;
+    departmentId?:string;
 
     @IsString()
     roleName?:string;

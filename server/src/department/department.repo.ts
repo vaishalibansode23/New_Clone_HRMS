@@ -1,6 +1,9 @@
 import { injectable } from "inversify";
 import { Organization } from "../orgnization/orgnization.model";
 import { Dept } from "./department.model";
+import { ParsedQs } from "qs";
+import { queryBuilder } from '../utils/pagination.utils'; 
+
 
 @injectable()
 export class DeptRepo{
@@ -21,18 +24,39 @@ createDepartment = async (organizationId: string, deptType: string, deptName: st
         }
     }
 
-    gelAllDepartments = async() =>{
-    try {
-                const depts=await Dept.find();
-                return {code:200,data:depts};
-      } catch (error) {
-                return {code:500,message:"Internal Server Error",error};
-      }
+    gelAllDepartments = async(query:ParsedQs) =>{
+      try {
+
+                const paginatedData = await queryBuilder(Dept, query, {
+                searchFields: ["deptName", "deptType"],
+                sort: query.sort as string,
+                allowedSortFields: ["organization.location", "deptType", "deptName"],
+                defaultSort: "deptName",
+                page: Number(query.page),
+                limit: Number(query.limit),
+                lookups: [
+                  {
+                    from: "organizations",
+                    localField: "organizationId",
+                    foreignField: "_id",
+                    as: "organization",
+                    unwind: true,
+                    projectFields: ["location", "organizationName"],
+                  },
+                ],
+              });
+              return {data:paginatedData.data,meta:paginatedData.meta}
+          } catch (error) {
+            return { status: 500, message: "Internal Server Error" };
+          }
   }
 
   getOneDepartment= async (deptId: string) =>{
       try {
-                const dept=await Dept.findById({_id:deptId});
+                const dept=await Dept.findById({_id:deptId}).populate({
+                path: 'organizationId',
+                select: 'organizationName location',
+              });
                 if(dept)
                 {
                     return {code:200,data:dept}
@@ -58,9 +82,10 @@ createDepartment = async (organizationId: string, deptType: string, deptName: st
 
     deleteDepartment = async(deptId: string) =>{
       try {
-                const deletedDept=await Dept.findByIdAndDelete({_id:deptId});
+                const deletedDept=await Dept.findById({_id:deptId});
                 if(deletedDept)
-                {
+                {      
+                    await Dept.deleteOne()
                       return {code:204,message:'deleted Successfully'};
                 }
                 return {code:404,message:'Department not exist'};
