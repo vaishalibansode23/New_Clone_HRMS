@@ -10,10 +10,11 @@ export const validateDto=
         
         if(errors.length>0)
         {
-            return res.status(400).json({message:'Validation Failed'});
+            return res.status(400).json({message:'Validation Failed' ,errors});
         }
         console.log("in middleware");
         
         req.body=rowData;
         next();
     }
+

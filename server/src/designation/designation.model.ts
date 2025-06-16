@@ -1,12 +1,13 @@
 import mongoose from "mongoose";
+import { userModel } from "../users/user.model";
 
 interface IRole{
-    deptId:mongoose.Schema.Types.ObjectId,
+    departmentId:mongoose.Schema.Types.ObjectId,
     roleName:string
 };
  
 const roleSchema=new mongoose.Schema<IRole>({
-    deptId:{
+    departmentId:{
         type:mongoose.Schema.Types.ObjectId,
         ref:'Dept',
         required:true
@@ -15,6 +16,12 @@ const roleSchema=new mongoose.Schema<IRole>({
         type:String,
         required:true
     }
+});
+
+roleSchema.pre('findOneAndDelete', async function (next) {
+  const desig = await this.model.findOne(this.getFilter());
+  if (desig) await userModel.deleteMany({ designation: desig._id });
+  next();
 });
 
 export const Role=mongoose.model('Role',roleSchema);

@@ -8,7 +8,7 @@ export const registerUser = async () => {
       firstName: "Admin",
       email: "admin123@gmail.com",
       password: hashedPassword,
-      role: "admin",
+      role: "Admin",
     });
   //  console.log(admin);
 

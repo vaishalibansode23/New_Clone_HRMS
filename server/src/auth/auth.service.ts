@@ -5,11 +5,14 @@ import { TYPES } from "../inversify/type.inversify";
 import { AuthRepo } from "./auth.repo";
 import jwt, { JwtPayload } from 'jsonwebtoken'
 import { userModel } from "../users/user.model";
+import { RefreshTokenModel } from './blacklistRefreshTokenModel';
 
 @injectable()
 export class AuthService{
   newAccessToken = async (refreshToken: any) =>{
     try {
+        const isblacklistedReshToken = await RefreshTokenModel.findOne({refreshToken});
+        if(!isblacklistedReshToken){
         const payload = jwt.verify(
           refreshToken,
           process.env.REFRESH_TOKEN_SECRET as string
@@ -22,10 +25,14 @@ export class AuthService{
         const newAccessToken = jwt.sign(
           { _id: user._id, role: user.role },
           process.env.JWT_SECRET as string,
-          { expiresIn: "15m" }
+          { expiresIn: "9h" }
         );
         return {status:200,message:'Success',token: newAccessToken };
-      } catch (error) {
+      }
+      else{
+        return {status:401,message:'Refresh Token is blacklisted please login again'};
+      } 
+    }catch (error) {
         return {status:500, message: "Internal Server Error"};
       }
   }

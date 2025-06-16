@@ -4,9 +4,9 @@ import {TYPES} from "../inversify/type.inversify"
 import { DeptController } from "../department/departmet.controller";
 import { DeptService } from "../department/department.service";
 import { DeptRepo } from "../department/department.repo";
-import { RoleController } from "../role/role.controller";
-import { RoleService } from "../role/role.service";
-import { RoleRepo } from "../role/role.repo";
+import { RoleController } from "../designation/designation.controller";
+import { RoleService } from "../designation/designation.service";
+import { RoleRepo } from "../designation/designation.repo";
 import { ShiftController } from "../shift/shift.controller";
 import { ShiftService } from "../shift/shift.service";
 import { ShiftRepo } from "../shift/shift.repo";
@@ -25,22 +25,34 @@ import { AddressController } from '../address/address.controller';
 import { AddressRepo } from '../address/address.repo';
 import { AddressService } from '../address/address.service';
 import { OrganizationController } from "../orgnization/organization.controller";
+import { TeamController } from "../team/team.controller";
+import { TeamService } from "../team/team.service";
+import { TeamRepo } from "../team/team.repo";
+import { LeaveController } from "../leave/leave.controller";
+import { LeaveService } from "../leave/leave.service";
+import { LeaveRepo } from "../leave/leave.repo";
+// import { LeaveRepo } from "../leave/leave.repo";
+// import { LeaveController } from "../leave/leave.controller";
+// import { LeaveService } from "../leave/leave.service";
 
 const container = new Container();
 
+//*Authentication
 container.bind<AuthController>(TYPES.AuthController).to(AuthController);
 container.bind<AuthService>(TYPES.AuthService).to(AuthService);
 container.bind<AuthRepo>(TYPES.AuthRepo).to(AuthRepo);
 
-
+//*Department
 container.bind<DeptController>(TYPES.DeptController).to(DeptController);
 container.bind<DeptService>(TYPES.DeptService).to(DeptService);
 container.bind<DeptRepo>(TYPES.DeptRepo).to(DeptRepo);
 
+//*Designation
 container.bind<RoleController>(TYPES.RoleController).to(RoleController);
 container.bind<RoleService>(TYPES.RoleService).to(RoleService);
 container.bind<RoleRepo>(TYPES.RoleRepo).to(RoleRepo);
 
+//*Shift
 container.bind<ShiftController>(TYPES.ShiftController).to(ShiftController);
 container.bind<ShiftService>(TYPES.ShiftService).to(ShiftService);
 container.bind<ShiftRepo>(TYPES.ShiftRepo).to(ShiftRepo);
@@ -65,5 +77,14 @@ container.bind<AddressController>(TYPES.AddressController).to(AddressController)
 container.bind<AddressService>(TYPES.AddressService).to(AddressService);
 container.bind<AddressRepo>(TYPES.AddressRepo).to(AddressRepo)
 
+//*Team
+container.bind<TeamController>(TYPES.TeamController).to(TeamController);
+container.bind<TeamService>(TYPES.TeamService).to(TeamService);
+container.bind<TeamRepo>(TYPES.TeamRepo).to(TeamRepo);
+
+//*Leave
+container.bind<LeaveController>(TYPES.LeaveController).to(LeaveController);
+container.bind<LeaveService>(TYPES.LeaveService).to(LeaveService);
+container.bind<LeaveRepo>(TYPES.LeaveRepo).to(LeaveRepo);
 
 export { container };
