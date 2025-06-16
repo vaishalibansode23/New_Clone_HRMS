@@ -46,5 +46,12 @@ export const TYPES = {
     AttendanceService:Symbol.for('AttendanceService'),
     AttendanceRepo:Symbol.for('AttendanceRepo'),
     
+    CalendarController:Symbol.for('CalendarController'),
+    CalendarService:Symbol.for('CalendarService'),
+    CalendarRepo:Symbol.for('CalendarRepo'),
+    
+    AssetController:Symbol.for('AssetController'),
+    AssetService:Symbol.for('AssetService'),
+    AssetRepo:Symbol.for('AssetRepo'),
 
 }

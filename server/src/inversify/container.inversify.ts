@@ -25,12 +25,15 @@ import { AddressController } from '../address/address.controller';
 import { AddressRepo } from '../address/address.repo';
 import { AddressService } from '../address/address.service';
 import { OrganizationController } from "../orgnization/organization.controller";
-import { TeamController } from "../team/team.controller";
-import { TeamService } from "../team/team.service";
-import { TeamRepo } from "../team/team.repo";
 import { AttendanceController } from "../attendance/attendance.controller";
 import { AttendanceService } from "../attendance/attendance.service";
 import { AttendanceRepo } from "../attendance/attendance.repo";
+import { CalendarController } from "../calendar/calendar.controller";
+import { CalendarService } from "../calendar/calendar.service";
+import { CalendarRepo } from "../calendar/calendar.repo";
+import { AssetController } from "../asset/asset.controller";
+import { AssetRepo } from "../asset/asset.repo";
+import { AssetService } from "../asset/asset.service";
 
 const container = new Container();
 
@@ -71,15 +74,20 @@ container.bind<AddressController>(TYPES.AddressController).to(AddressController)
 container.bind<AddressService>(TYPES.AddressService).to(AddressService);
 container.bind<AddressRepo>(TYPES.AddressRepo).to(AddressRepo)
 
-//*Team
-container.bind<TeamController>(TYPES.TeamController).to(TeamController);
-container.bind<TeamService>(TYPES.TeamService).to(TeamService);
-container.bind<TeamRepo>(TYPES.TeamRepo).to(TeamRepo)
-
 //*Attendance
 container.bind<AttendanceController>(TYPES.AttendanceController).to(AttendanceController);
 container.bind<AttendanceService>(TYPES.AttendanceService).to(AttendanceService);
 container.bind<AttendanceRepo>(TYPES.AttendanceRepo).to(AttendanceRepo)
+
+//*Calendar
+container.bind<CalendarController>(TYPES.CalendarController).to(CalendarController);
+container.bind<CalendarService>(TYPES.CalendarService).to(CalendarService);
+container.bind<CalendarRepo>(TYPES.CalendarRepo).to(CalendarRepo)
+
+//*Asset
+container.bind<AssetController>(TYPES.AssetController).to(AssetController);
+container.bind<AssetService>(TYPES.AssetService).to(AssetService);
+container.bind<AssetRepo>(TYPES.AssetRepo).to(AssetRepo)
 
 
 export { container };

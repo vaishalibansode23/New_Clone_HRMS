@@ -29,6 +29,7 @@ export class UserRepo {
         status,
         mobileNumber,
         role,
+        reportingManager,
         email,
         organizationId,
         departmentId,
@@ -73,6 +74,7 @@ export class UserRepo {
         status,
         mobileNumber,
         role,
+        reportingManager: reportingManager,
         email,
         password: hashedPassword,
         documentId: document_id,
@@ -89,6 +91,7 @@ export class UserRepo {
         status: 201,
         message: `${saveUser.role} created successfully`,
         data: saveUser,
+        id: newUser._id
       };
     } catch (error) {
       console.log(error);

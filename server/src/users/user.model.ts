@@ -23,6 +23,7 @@ export interface user {
   addressId: mongoose.Schema.Types.ObjectId;
   otp: string | null;
   otpExpires: Date | null;
+  reportingManager: mongoose.Schema.Types.ObjectId;
 }
 
 export const userSchema = new Schema<user>({
@@ -37,9 +38,10 @@ export const userSchema = new Schema<user>({
   mobileNumber: { type: String },
   role: {
     type: String,
-    enum: ["Employee", "Manager", "Admin", "TeamLead", "HR", "Jr-HR"],
+    enum: ["Employee", "Reporting-Manager", "Admin", "TL", "HR", "Jr-HR"],
   },
-  managerId: { type: mongoose.Schema.Types.ObjectId, ref: "User" },
+  reportingManager: {type: mongoose.Schema.Types.ObjectId, ref: "User"},
+  //managerId: { type: mongoose.Schema.Types.ObjectId, ref: "User" },
   teamId: { type: mongoose.Schema.Types.ObjectId, ref: "Team" },
   email: { type: String, required: true, unique: true },
   password: { type: String, required: true },

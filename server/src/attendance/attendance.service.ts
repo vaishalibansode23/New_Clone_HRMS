@@ -8,7 +8,6 @@ export class AttendanceService{
     constructor(@inject(TYPES.AttendanceRepo) private attendanceRepo: AttendanceRepo){}
 
     //TODO: Get attendance
-    //TODO: Get attendance
     async getAttendance(
         id: any,
         month: any,
@@ -19,7 +18,6 @@ export class AttendanceService{
         const result = await this.attendanceRepo.getAttendance(id, month, year, type, week);
         return result;
     }
-
 
     //TODO: Checkin employee
     async checkIn(id: string){
