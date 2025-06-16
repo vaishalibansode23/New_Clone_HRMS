@@ -1,4 +1,4 @@
-import mongoose, { Schema } from 'mongoose';
+import mongoose, { Schema } from "mongoose";
 
 export interface user {
     empId: string;
@@ -50,4 +50,4 @@ export const userSchema = new Schema<user>({
   }
 });
 
-export const userModel = mongoose.model<user>('User', userSchema);
+export const userModel = mongoose.model<user>("User", userSchema);

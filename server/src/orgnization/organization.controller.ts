@@ -13,12 +13,14 @@ export class OrganizationController{
     constructor(@inject(TYPES.OrganizationService) private organizationService: OrganizationService) {}
 
   //todo : Create Organization
-  @httpPost('/create', validateDto(OrganizationDto),authMiddleware,roleWiseAuthrization('admin', 'admin-hr'))
+  @httpPost('/create',/* validateDto(OrganizationDto),authMiddleware,roleWiseAuthrization('admin', 'admin-hr')*/)
   async createOrganization(req: Request, res: Response) {
     try {
       console.log("in cpntroller");
       const { organizationName, location } = req.body;
       console.log("Organization Name:", organizationName);
+      console.log("Location Name:", location);
+
       
       const org = await this.organizationService.createOrganization(
         organizationName,
@@ -31,7 +33,7 @@ export class OrganizationController{
   }
 
   //todo:Get All Organizations
-  @httpGet('/getall',authMiddleware,roleWiseAuthrization('admin', 'admin-hr'))
+  @httpGet('/getall',/*authMiddleware,roleWiseAuthrization('admin', 'admin-hr')*/)
  async gelAllOrganization(req: Request, res: Response)
   {
     try {
