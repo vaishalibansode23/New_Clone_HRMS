@@ -1,6 +1,7 @@
 import { inject, injectable } from "inversify";
-import { RoleRepo } from './role.repo';
+import { RoleRepo } from './designation.repo';
 import { TYPES } from "../inversify/type.inversify";
+import { ParsedQs } from "qs";
 
 @injectable()
 export class RoleService{
@@ -10,8 +11,8 @@ export class RoleService{
     return this.roleService.getOneRole(roleId);
   };
 
-  gelAllRole = async () => {
-    return this.roleService.gelAllRole();
+  gelAllRole = async (query: ParsedQs) => {
+    return this.roleService.gelAllRole(query);
   };
 
   createRole(departmentName: string, roleName: string) {

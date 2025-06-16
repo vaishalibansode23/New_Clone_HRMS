@@ -1,6 +1,7 @@
 import { inject, injectable } from "inversify";
 import { TYPES } from "../inversify/type.inversify";
 import { DeptRepo } from "./department.repo";
+import { ParsedQs } from "qs";
 
 @injectable()
 export class DeptService{
@@ -17,8 +18,8 @@ deleteDepartment = async (deptId: string) =>{
     return this.deptRepo.getOneDepartment(deptId);
   }
 
-  gelAllDepartments=async() =>{
-    return await this.deptRepo.gelAllDepartments();
+  gelAllDepartments=async(query:ParsedQs) =>{
+    return await this.deptRepo.gelAllDepartments(query);
   }
 
   createDepartment = async (

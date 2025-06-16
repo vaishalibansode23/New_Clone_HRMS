@@ -1,6 +1,7 @@
 import { inject, injectable } from "inversify";
 import { OrganizationRepo } from "./organization.repo";
 import { TYPES } from "../inversify/type.inversify";
+import { ParsedQs } from "qs";
 
 @injectable()
 export class OrganizationService{
@@ -16,8 +17,8 @@ export class OrganizationService{
     return this.organizationRepo.getOneOrganization(orgId);
   }
 
-  gelAllOrganization = async () => {
-    return this.organizationRepo.gelAllOrganization();
+  gelAllOrganization = async (query:ParsedQs) => {
+    return this.organizationRepo.gelAllOrganization(query);
   };
 
   createOrganization = async (organizationName: string, location: string) => {

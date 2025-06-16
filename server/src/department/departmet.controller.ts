@@ -8,12 +8,12 @@ import { Request ,Response } from "express";
 import { authMiddleware } from "../middleware/auth.middleware";
 import { roleWiseAuthrization } from "../middleware/roleWiseAuthrization.middleware";
 
-@controller('/dept')
+@controller('/api/dept')
 export class DeptController{
 constructor(@inject(TYPES.DeptService) private deptService:DeptService){}
 
 //todo : Create DepartMent
-  @httpPost("/create", validateDto(DeptDto),authMiddleware,roleWiseAuthrization('admin','admin-hr'))
+  @httpPost("/create", validateDto(DeptDto)/*,authMiddleware,roleWiseAuthrization('admin','admin-hr')*/)
   async createDepartment(req: Request, res: Response) {
     try {
       const { organizationId, deptType, deptName } = req.body;
@@ -24,24 +24,24 @@ constructor(@inject(TYPES.DeptService) private deptService:DeptService){}
       );
       res.status(201).json({message:'Success',data:dept});
     } catch (error) {
-      res.status(500).json({ message: "Internal Server Error" });
+      res.status(500).json({ message: "Internal Server Error",error });
     }
   }
 
   //todo:Get All Departments
-  @httpGet('/getall',authMiddleware,roleWiseAuthrization('admin','admin-hr'))
+  @httpGet('/getall'/*,authMiddleware,roleWiseAuthrization('admin','admin-hr')*/)
  async gelAllDepartments(req: Request, res: Response)
   {
     try {
-            const dept=await this.deptService.gelAllDepartments();
-            res.status(dept.code).json({data:dept.data});
+            const dept=await this.deptService.gelAllDepartments(req.query);
+            res.status(200).json({ message: 'Getting all records', data: dept.data, meta: dept.meta });  
     } catch (error) {
           res.status(500).json({message:'Internal Server Error'});
     }
   }
 
   //todo:Get Department By Id
-  @httpGet('/getbyid/:id',authMiddleware,roleWiseAuthrization('admin','admin-hr'))
+  @httpGet('/getbyid/:id'/*,authMiddleware,roleWiseAuthrization('admin','admin-hr')*/)
   async getOneDepartment(req: Request, res: Response)
   {
     try {
@@ -54,7 +54,7 @@ constructor(@inject(TYPES.DeptService) private deptService:DeptService){}
   }
 
   //todo:Update Department
-  @httpPatch('/update/:id',authMiddleware,roleWiseAuthrization('admin','admin-hr'))
+  @httpPatch('/update/:id'/*,authMiddleware,roleWiseAuthrization('admin','admin-hr')*/)
   async updateDepartment(req: Request, res: Response)
   {
     try {
@@ -68,7 +68,7 @@ constructor(@inject(TYPES.DeptService) private deptService:DeptService){}
   }
 
   //todo:Delete Department
-  @httpDelete('/delete/:id',authMiddleware,roleWiseAuthrization('admin','admin-hr'))
+  @httpDelete('/delete/:id'/*,authMiddleware,roleWiseAuthrization('admin','admin-hr')*/)
   async deleteDepartment(req: Request, res: Response)
   {
       try {

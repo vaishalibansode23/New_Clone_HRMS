@@ -4,9 +4,10 @@ import { TYPES } from "../inversify/type.inversify";
 import { AuthService } from "./auth.service";
 import { Request, Response } from "express";
 import { authMiddleware, AuthRequest } from "../middleware/auth.middleware";
-import { blacklistModel } from "./blacklistModel";
+import { blacklistModel } from "./blacklistAccessTokenModel";
+import { RefreshTokenModel } from './blacklistRefreshTokenModel';
 
-@controller('/hrms_interglade')
+@controller('/api/auth')
 export class AuthController{
     constructor(@inject(TYPES.AuthService) private authService:AuthService){}
 
@@ -17,7 +18,7 @@ export class AuthController{
       const { email, password } = req.body;
       console.log(email,password);
       const user = await this.authService.login(email, password);
-
+    
       const accessToken = user.accessToken;  
       const refreshToken = user.refreshToken;
 
@@ -27,27 +28,41 @@ export class AuthController{
       //sameSite: "Strict",
       maxAge: 7 * 24 * 60 * 60 * 1000, // 7 days
       });
-      //  const jwtAccessToken=`${user.accessToken}`;
-      //   res.cookie("token", jwtAccessToken, {
-      //   httpOnly: true,
-      //   secure: false,           
-      //   //sameSite: "Lax", 
-      //   maxAge: 24 * 60 * 60 * 1000 
-      //     });
-      // console.log(jwtAccessToken);
+      console.log(user);
       console.log(user.role);
+      const Id=user.user?._id;
+      console.log("is mongodbId",Id);
+      
+        if(user.role === 'Admin')
+      {
+         return res.render("adminDashboard",{
+      adminId: Id,
+    })
+      }
+      else if(user.role == 'Reporting-Manager'){
+        return res.render("socketTest",{
+      adminId: Id,
+    })
+        }
       return res
         .status(user.status)
-        .json({ message: user.message, accessToken: user.accessToken , refreshToken:user.refreshToken,role:user.role});
+        .json({ message: user.message, accessToken: user.accessToken , refreshToken:user.refreshToken,role:user.role,data:user.user,isAuthenticated:true });
     } catch (error) {
       console.log(error)
       res.status(500).json({ message: "Internal Server Error" });
     }
   }
+
+  @httpGet("/login")
+  async loginPage(req: AuthRequest, res: Response) {
+    res.render("loginForm");
+  }
+
   //todo:Refresh Token
   @httpPost("/refresh-token")
 async refreshToken(req: Request, res: Response) {
-  const refreshToken = req.cookies.refreshToken;
+  // Get the refresh token from cookies or request body
+  const refreshToken = req.cookies.refreshToken ||req.body.refreshToken;
   try {
         if (!refreshToken) {
     return res.status(401).json({ message: "Refresh token missing" });
@@ -67,15 +82,25 @@ async refreshToken(req: Request, res: Response) {
     try {
       console.log(req.user);
       const blacklistToken=new blacklistModel({
-        token:req.token
+        accessToken:req.token
       });
       await blacklistToken.save();
-      res.clearCookie("token");
+
+      const RefreshToken=new RefreshTokenModel({
+        refreshToken: req.cookies.refreshToken,
+        userId: req.user._id
+      })
+
+      await RefreshToken.save();
+
+      // Clear the refresh token cookie
+      res.clearCookie("refreshToken");
+      res.clearCookie("accessToken");
       console.log("logout successfully");
       await req.user.save();
       res.status(200).json({ message: "Logout Successfully" });
     } catch (error) {
-      res.status(500).json({ message: "Internal server Error" });
+      res.status(500).json({ message: "Internal server Error" ,error});
     }
 
 }

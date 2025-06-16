@@ -2,7 +2,7 @@ import dotenv from "dotenv";
 import jwt, { JwtPayload } from "jsonwebtoken";
 import { Request, Response, NextFunction } from "express";
 import { userModel } from "../users/user.model"; 
-import { blacklistModel } from "../auth/blacklistModel";
+import { blacklistModel } from "../auth/blacklistAccessTokenModel";
 
 dotenv.config();
 

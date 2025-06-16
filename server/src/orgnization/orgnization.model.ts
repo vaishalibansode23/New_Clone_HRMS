@@ -1,5 +1,6 @@
 
 import mongoose  from "mongoose"
+import { Dept } from "../department/department.model";
 
 interface IOrganization {
     organizationName:string,
@@ -18,9 +19,17 @@ const organizationSchame=new mongoose.Schema<IOrganization>({
     },
     createdAt:{
         type:Date,
-        default:Date.now
+        default:Date.now, 
     }
+},
+{
+  timestamps: true
+});
 
+organizationSchame.pre('deleteOne', { document: true, query: false }, async function (next) {
+  const orgId = this._id;
+  await Dept.deleteMany({ organization: orgId });
+  next();
 });
 
 export const Organization=mongoose.model<IOrganization>('Organization',organizationSchame);

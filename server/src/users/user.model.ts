@@ -11,6 +11,7 @@ export interface user {
     status: string;
     mobileNumber: string;
     role: string;
+    reportingManager:mongoose.Schema.Types.ObjectId;
     email: string;
     password: string;
     organizationId: mongoose.Schema.Types.ObjectId;
@@ -19,6 +20,7 @@ export interface user {
     shiftId: mongoose.Schema.Types.ObjectId;
     documentId: mongoose.Schema.Types.ObjectId;
     addressId: mongoose.Schema.Types.ObjectId;
+    teamId:mongoose.Schema.Types.ObjectId;
 }
 
 export const userSchema = new Schema<user>({
@@ -31,7 +33,8 @@ export const userSchema = new Schema<user>({
     doj: {type: Date},
     status: {type: String, enum:['active', 'inactive']},
     mobileNumber: {type: String},
-    role: {type: String, enum:['admin', 'admin-hr', 'jr-hr', 'employee']},
+    role: {type: String, enum:['Admin', 'Admin-Hr', 'Jr-hr', 'Employee','TL','Reporting-Manager']},
+    reportingManager:{type: mongoose.Schema.Types.ObjectId, ref: "User"},
     email: { type: String, required: true, unique: true },
     password: { type: String, required: true },
     organizationId: {type: mongoose.Schema.Types.ObjectId, ref: "Organization"},
@@ -40,6 +43,11 @@ export const userSchema = new Schema<user>({
     shiftId: {type: mongoose.Schema.Types.ObjectId, ref: "Shift"},
     documentId: {type: mongoose.Schema.Types.ObjectId, ref: "Documentation"},
     addressId: {type: mongoose.Schema.Types.ObjectId, ref: "Address"},
+    teamId: {
+    type: mongoose.Schema.Types.ObjectId, 
+    ref: 'temaModel',
+    required: false 
+  }
 });
 
 export const userModel = mongoose.model<user>('User', userSchema);
