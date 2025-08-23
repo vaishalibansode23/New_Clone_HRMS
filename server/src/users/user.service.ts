@@ -4,18 +4,22 @@ import { TYPES } from "../inversify/type.inversify";
 import { UserRepo } from "./user.repo";
 import { sendMail } from '../utils/mailer.config';
 import { CalendarRepo } from '../calendar/calendar.repo';
-
-@injectable()
-export class UserService{
-
-    constructor(@inject(TYPES.UserRepo) private userRepo: UserRepo,
-                @inject(TYPES.CalendarRepo) private calendarRepo: CalendarRepo){}
 import { ParsedQs } from 'qs';
+
+// @injectable()
+// export class UserService{
+
+//     constructor(@inject(TYPES.UserRepo) private userRepo: UserRepo,
+//                 @inject(TYPES.CalendarRepo) private calendarRepo: CalendarRepo){}
+
 
 @injectable()
 export class UserService{
  
-    constructor(@inject(TYPES.UserRepo) private userRepo: UserRepo){}
+    constructor(@inject(TYPES.UserRepo) private userRepo: UserRepo,
+    @inject(TYPES.CalendarRepo) private calendarRepo: CalendarRepo
+  )
+    {}
     
     getAllEmployees = async (query:ParsedQs) =>{
     return await this.userRepo.getAllEmployees(query);
@@ -65,6 +69,11 @@ export class UserService{
             return result;
     }
 
+     //  TODO: Get all RM
+      async getAllReportingManager() {
+        const result = await this.userRepo.getAllReportingManager();
+        return result;
+      }
     
     //TODO: Get all employee
     async getAllEmp(){

@@ -13,16 +13,17 @@ import { roleWiseAuthrization } from "../middleware/roleWiseAuthrization.middlew
 import { LeaveDto } from "./leave.dto";
 import { validateDto } from "../middleware/validateDto.middleware";
 import { userModel, user } from '../users/user.model';
-import { Notification } from "../sockets/notification.model";
+import { Notification } from "../nottification/notification.model";
 import { LeaveRepo } from "./leave.repo";
 import { leaveModel } from "./leave.model";
 import { teamModel } from "../team/team.model";
 
 @controller("/api/leave")
 export class LeaveController {
-  constructor(@inject(TYPES.LeaveService) private leaveService: LeaveService) {}
+  constructor(@inject(TYPES.LeaveService)
+   private readonly leaveService: LeaveService) {}
 
-  //todo:Apply For Leave
+  //todo:1) Apply For Leave
   @httpPost(
     "/apply",
     validateDto(LeaveDto),
@@ -137,7 +138,7 @@ export class LeaveController {
     }
   }
 
-  //todo:Update leaveStatus
+  //todo:2) Update leaveStatus
   @httpPatch(
     "/update/:leaveId",
     authMiddleware,
@@ -168,13 +169,16 @@ export class LeaveController {
 
         let message;
         const user=await userModel.findById({_id:userId});
+
+        const fromDateStr = leave?.fromDate?.toISOString().split('T')[0];
+        const toDateStr = leave?.toDate?.toISOString().split('T')[0];
         if (updatedLeave.leaveStatus === "Approved") 
         {
-          message = `${employee.firstName} is on ${leave?.leaveType} leave from ${leave?.fromDate} to ${leave?.toDate} <br> Leave Approved By ${user?.firstName}`;
+          message = `${employee.firstName} is on ${leave?.leaveType} leave from ${fromDateStr} to ${toDateStr} . Leave Approved By ${user?.firstName}`;
         }
         else
         {
-           message = `${employee.firstName}'s ${leave?.leaveType} leave from ${leave?.fromDate} to ${leave?.toDate} has been Rejected By ${user?.firstName}`;
+           message = `${employee.firstName}'s ${leave?.leaveType} leave from ${fromDateStr} to ${toDateStr} has been Rejected By ${user?.firstName}`;
         }
         
 
@@ -301,7 +305,7 @@ export class LeaveController {
     }
   }
 
-  //todo: Get all Approved Leave
+  //todo: 3) Get all Approved Leave
   @httpGet("/getall", authMiddleware, roleWiseAuthrization("Admin", "Admin-Hr"))
   async getAllApprovedLeave(req: Request, res: Response) {
     try {
@@ -320,7 +324,26 @@ export class LeaveController {
     }
   }
 
-  //todo:Get Approved Leave By EmployeeId
+   //todo: 4) Get All 'Pending' leaves
+  @httpGet('/getpending')
+  async getAllPendingLeaves(req: Request, res: Response)
+  {
+    try {
+          const pendingLeaves=await this.leaveService.getAllPendingLeaves(req.query);
+           res
+        .status(pendingLeaves.status)
+        .json({
+          ErrorMessage:pendingLeaves.message,
+          message: "Getting all data",
+          data: pendingLeaves?.data,
+          meta: pendingLeaves?.meta,
+        });
+    } catch (error) {
+      res.status(500).json({ message: "Internal Server Error" });
+    }
+  }
+  
+  //todo:5) Get Approved Leave By EmployeeId
   @httpGet(
     "/getbyempid/:userId",
     authMiddleware,
@@ -341,5 +364,18 @@ export class LeaveController {
     } catch (error) {
       res.status(500).json({ message: "Internal Server Error" });
     }
+  }
+
+  //TODO:Get Balance Leaves Of Each Employee
+  @httpGet('/balanceleaves',authMiddleware,roleWiseAuthrization('Admin','Admin-Hr'))
+  async getBalanceLeavesOfEachEmployee(req:AuthRequest,res:Response)
+  {
+      try {
+              const balanceLeaves=await this.leaveService.getBalanceLeavesOfEachEmployee();
+              res.status(200).json({message:"Success",data:balanceLeaves})
+      } catch (error) {
+        res.status(500).json({ message: "Internal Server Error" });
+      
+      }
   }
 }

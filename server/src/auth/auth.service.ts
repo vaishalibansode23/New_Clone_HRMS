@@ -11,11 +11,15 @@ import { RefreshTokenModel } from './blacklistRefreshTokenModel';
 
 @injectable()
 export class AuthService {
+  constructor(@inject(TYPES.AuthRepo) private authRepo: AuthRepo) {}
   newAccessToken = async (refreshToken: any) => {
     try {
+      console.log("hi hello");
+      
         const isblacklistedReshToken = await RefreshTokenModel.findOne({refreshToken});
+        console.log("hi hello1");
         if(!isblacklistedReshToken){
-        const payload = jwt.verify(
+        const payload = await jwt.verify(
           refreshToken,
           process.env.REFRESH_TOKEN_SECRET as string
         ) as JwtPayload;
@@ -24,7 +28,7 @@ export class AuthService {
         if (!user) {
           return {status:401,message: "Invalid refresh token" };
         }
-        const newAccessToken = jwt.sign(
+        const newAccessToken = await jwt.sign(
           { _id: user._id, role: user.role },
           process.env.JWT_SECRET as string,
           { expiresIn: "9h" }
@@ -37,28 +41,24 @@ export class AuthService {
     }catch (error) {
         return {status:500, message: "Internal Server Error"};
       }
-      const newAccessToken = jwt.sign(
-        { _id: user._id, role: user.role },
-        process.env.JWT_SECRET as string,
-        { expiresIn: "15m" }
-      );
-      return { status: 200, message: "Success", token: newAccessToken };
-    } catch (error) {
-      return { status: 500, message: "Internal Server Error" };
-    }
+      
   };
-  constructor(@inject(TYPES.AuthRepo) private authRepo: AuthRepo) {}
+
+  
   login = async (email: string, password: string) => {
     return await this.authRepo.login(email, password);
   };
 
   //Todo : Service for SendOTP
   async sendOTP(emailAddress: string) {
+
+    console.log("inside service layer");
+    
     const result = await this.authRepo.sendOtp(emailAddress);
 
     if (result?.status == 200) {
-      console.log(result.status);
-      console.log(emailAddress);
+      // console.log(result.status);
+      // console.log(emailAddress);
 
       const subject = "Complete Your Profile";
       const html = `<p>Your OTP is: ${result.otp}. It is valid for 10 minutes.</b></p>`;

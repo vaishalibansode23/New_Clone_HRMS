@@ -18,6 +18,10 @@ deleteDepartment = async (deptId: string) =>{
     return this.deptRepo.getOneDepartment(deptId);
   }
 
+  getDeptByOrganization = async (orgId: string) =>{
+    return await this.deptRepo.getDeptByOrganization(orgId);
+  }
+  
   gelAllDepartments=async(query:ParsedQs) =>{
     return await this.deptRepo.gelAllDepartments(query);
   }

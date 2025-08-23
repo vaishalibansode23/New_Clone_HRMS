@@ -3,10 +3,12 @@ import { controller, httpGet, httpPost } from "inversify-express-utils";
 import { TYPES } from "../inversify/type.inversify";
 import { TeamService } from "./team.service";
 import { Request, Response } from "express";
-import { authMiddleware } from "../middleware/auth.middleware";
+import { authMiddleware, AuthRequest } from "../middleware/auth.middleware";
 import { roleWiseAuthrization } from "../middleware/roleWiseAuthrization.middleware";
 import { TeamDto } from "./team.dto";
 import { validateDto } from "../middleware/validateDto.middleware";
+import { userModel } from "../users/user.model";
+import { Notification } from "../nottification/notification.model";
 
 @controller("/api/team")
 export class TeamController {
@@ -15,11 +17,11 @@ export class TeamController {
   //todo:Create Team
   @httpPost(
     "/create",
-    validateDto(TeamDto),
+    /*validateDto(TeamDto),*/
     authMiddleware,
-    roleWiseAuthrization("admin", "admin-hr")
+    roleWiseAuthrization("Admin", "Admin-Hr")
   )
-  async createTeam(req: Request, res: Response) {
+  async createTeam(req: AuthRequest, res: Response) {
     try {
       const { teamName, teamLead, reportingManager, members } = req.body;
       const team = await this.teamService.createTeam(
@@ -28,6 +30,80 @@ export class TeamController {
         reportingManager,
         members
       );
+
+            // Get socket and adminSocket map
+            const io = req.app.get("io");
+            const adminSockets = req.app.get("adminSockets");
+            // Fetch the employee by id to get the name of employee
+            const employee = await userModel.findById(req.user._id);
+            if (!employee) {
+              return res.status(404).json({ message: "Employee not found" });
+            }
+            const message = `New Team ${teamName} has created by ${employee.role} ${employee.firstName}`;
+     
+            // ------------------------
+            // Notify All Admins (role: 'admin')
+            // ------------------------
+            const admins = await userModel.find({ role: "Admin" }).select("_id");
+            for (const admin of admins) {
+              const adminId = admin._id.toString();
+              const adminSocketId = adminSockets.get(adminId);
+      
+              if (adminSocketId) {
+                io.to(adminSocketId).emit("leave-applied", { message });
+                console.log(message, "admin get nottification");
+              } else {
+                await Notification.create({
+                  recipient: adminId,
+                  name:employee.firstName,
+                  message,
+                  createdAt: new Date(),
+                });
+              }
+            }
+      
+            // ------------------------
+            // Notify All AdminHrs (role: 'Admin-Hr')
+            // ------------------------
+            const adminHrs = await userModel.find({ role: "Admin-Hr" }).select("_id");
+            for (const adminHr of adminHrs) {
+              const adminHrId = adminHr._id.toString();
+              const adminHrSocketId = adminSockets.get(adminHrId);
+      
+              if (adminHrSocketId) {
+                io.to(adminHrSocketId).emit("leave-applied", { message });
+                console.log(message, "Admin-Hr get nottification");
+              } else {
+                await Notification.create({
+                  recipient: adminHrId,
+                  name:employee.firstName,
+                  message,
+                  createdAt: new Date(),
+                });
+              }
+            }
+      
+            // ------------------------
+            // Notify All AdminHrs (role: 'Jr-Hr')
+            // ------------------------
+            const jrHrs = await userModel.find({ role: "Jr-Hr" }).select("_id");
+            for (const jrHr of jrHrs) {
+              const jrHrId = jrHr._id.toString();
+              const jrHrSocketId = adminSockets.get(jrHrId);
+      
+              if (jrHrSocketId) {
+                io.to(jrHrSocketId).emit("leave-applied", { message });
+                console.log(message, "jrHr get nottification");
+              } else {
+                await Notification.create({
+                  recipient: jrHrId,
+                  name:employee.firstName,
+                  message,
+                  createdAt: new Date(),
+                });
+              }
+            }
+      
       res.status(team.status).json({ message: team.message });
     } catch (error) {
       res.status(500).json({ message: "Internal Server Error" });
@@ -38,7 +114,7 @@ export class TeamController {
   @httpGet(
     "/getteamlead",
     authMiddleware,
-    roleWiseAuthrization("admin", "admin-hr")
+    roleWiseAuthrization("Admin", "Admin-Hr")
   )
   async getAllTeamLead(req: Request, res: Response) {
     try {
@@ -55,7 +131,7 @@ export class TeamController {
   @httpGet(
     "/getreportingmanager",
     authMiddleware,
-    roleWiseAuthrization("admin", "admin-hr")
+    roleWiseAuthrization("Admin", "Admin-Hr")
   )
   async getAllReportingManager(req: Request, res: Response) {
     try {
@@ -75,7 +151,7 @@ export class TeamController {
   @httpGet(
     "/getmembers",
     authMiddleware,
-    roleWiseAuthrization("admin", "admin-hr")
+    roleWiseAuthrization("Admin", "Admin-Hr")
   )
   async getAllMembers(req: Request, res: Response) {
     try {
@@ -92,7 +168,7 @@ export class TeamController {
   @httpGet(
     "/getallteams",
     authMiddleware,
-    roleWiseAuthrization("admin", "admin-hr")
+    roleWiseAuthrization("Admin", "Admin-Hr")
   )
   async getAllTeams(req: Request, res: Response) {
     try {
@@ -110,13 +186,13 @@ export class TeamController {
   }
 
   // //todo :get team details by id
-  @httpGet('/getbyid',authMiddleware,
-    roleWiseAuthrization("admin", "admin-hr"))
+  @httpGet('/getbyid/:teamId',authMiddleware,
+    roleWiseAuthrization("Admin", "Admin-Hr"))
     async getTeamDetails(req: Request, res: Response)
     {
       try {
-          const {_id}=req.params;
-          const teamDetails=await this.teamService.getTeamDetails(_id);
+          const {teamId}=req.params;
+          const teamDetails=await this.teamService.getTeamDetails(teamId);
           res.status(teamDetails.status).json({message:teamDetails.message,teamDetail:teamDetails.teamDetail});
       } catch (error) {
           res.status(500).json({ message: "Internal Server Error" });

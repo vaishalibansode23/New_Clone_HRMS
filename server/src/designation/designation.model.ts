@@ -19,9 +19,16 @@ const roleSchema=new mongoose.Schema<IRole>({
 });
 
 roleSchema.pre('findOneAndDelete', async function (next) {
-  const desig = await this.model.findOne(this.getFilter());
-  if (desig) await userModel.deleteMany({ designation: desig._id });
-  next();
+//   const desig = await this.model.findOne(this.getFilter());
+//   if (desig) await userModel.deleteMany({ designationId: desig._id });
+const filter = this.getFilter();
+const depId = filter._id;
+const users = await userModel.find({ departmentIdId: depId });
+
+for (const user of users) {
+  await user.deleteOne(); 
+}
+next();
 });
 
 export const Role=mongoose.model('Role',roleSchema);

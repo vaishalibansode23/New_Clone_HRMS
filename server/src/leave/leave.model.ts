@@ -12,7 +12,7 @@ export interface ILeave{
     total:number,
     reason:string,
     currentMonthBalanceLeave:number,
-    balanceLeaves:number,
+   // balanceLeaves:number,
     leaveStatus:string
 };
 const leaveSchema=new mongoose.Schema<ILeave>({
@@ -60,11 +60,12 @@ const leaveSchema=new mongoose.Schema<ILeave>({
     },
     currentMonthBalanceLeave:{
         type:Number,
+        default:1.5
     },
-    balanceLeaves:{
-        type:Number,
-        default:0
-    },
+    // balanceLeaves:{
+    //     type:Number,
+    //     default:0
+    // },
     leaveStatus:{
         type:String,
         enum:['Pending' , 'Approved' , 'Rejected'],

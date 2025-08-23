@@ -61,20 +61,36 @@ export class AuthController{
     }
   }
 
-  @httpGet("/login")
+   @httpGet("/login")
   async loginPage(req: AuthRequest, res: Response) {
-    res.render("loginForm");
+    res.render("loginForm", (err: any, html: any) => {
+    if (err) {
+      console.error(err);
+      res.status(500).send("View rendering error");
+    } else {
+      res.send(html);
+    }
+  });
   }
 
   //todo:Refresh Token
   @httpPost("/refresh-token")
 async refreshToken(req: Request, res: Response) {
+ // const refreshToken = req.cookies.refreshToken;
   // Get the refresh token from cookies or request body
   const refreshToken = req.cookies.refreshToken ||req.body.refreshToken;
+  console.log(refreshToken,"  refresh token");
   try {
         if (!refreshToken) {
     return res.status(401).json({ message: "Refresh token missing" });
   }
+   const newAccessToken=await this.authService.newAccessToken(refreshToken);
+   res.status(newAccessToken.status).json({message:newAccessToken.message,accessToken:newAccessToken.token});
+  } 
+  catch (error) {
+    res.status(500).json({message:'Internal Server Error'});
+  } 
+}
 
   //todo:Logout User
   @httpGet("/logout", authMiddleware)
@@ -105,10 +121,12 @@ async refreshToken(req: Request, res: Response) {
   }
 
   //Todo : SendOTP Controller
-  @httpPost("/send-otp", authMiddleware)
+  @httpPost("/send-otp" /* ,authMiddleware*/)
   async sendOTPController(req: AuthRequest, res: Response) {
     try {
       const { email } = req.body;
+      console.log("email",email);
+      
       const message = await this.authService.sendOTP(email);
       res.json({ message });
     } catch (error: any) {
@@ -117,7 +135,7 @@ async refreshToken(req: Request, res: Response) {
   }
 
   //Todo : VerifyOTP Controller
-  @httpPost("/verify-otp", authMiddleware)
+  @httpPost("/verify-otp" /*, authMiddleware*/)
   async verifyOTPController(req: AuthRequest, res: Response) {
     try {
       const { email, otp } = req.body;
@@ -130,7 +148,7 @@ async refreshToken(req: Request, res: Response) {
   }
 
   //Todo : ResetPassword Controller
-  @httpPost("/reset-password", authMiddleware)
+  @httpPost("/reset-password"/*, authMiddleware*/)
   async resetPasswordController(req: AuthRequest, res: Response) {
     try {
       const { email, otp, password } = req.body;
@@ -146,3 +164,4 @@ async refreshToken(req: Request, res: Response) {
     }
   }
 }
+

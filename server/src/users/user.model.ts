@@ -21,6 +21,8 @@ export interface user {
     documentId: mongoose.Schema.Types.ObjectId;
     addressId: mongoose.Schema.Types.ObjectId;
     teamId:mongoose.Schema.Types.ObjectId;
+     otp: string | null;
+  otpExpires: Date | null;
 }
 
 export const userSchema = new Schema<user>({
@@ -47,7 +49,15 @@ export const userSchema = new Schema<user>({
     type: mongoose.Schema.Types.ObjectId, 
     ref: 'temaModel',
     required: false 
-  }
+  },
+  otp: {
+    type: String,
+    default: null,
+  },
+  otpExpires: {
+    type: Date,
+    default: null,
+  },
 });
 
 export const userModel = mongoose.model<user>("User", userSchema);

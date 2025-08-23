@@ -45,7 +45,7 @@ export class OrganizationController{
   }
 
   //todo:Get Organization By Id
-  @httpGet('/getbyid/:id'/*,authMiddleware,roleWiseAuthrization('admin','admin-hr')*/)
+  @httpGet('/getbyid/:orgId'/*,authMiddleware,roleWiseAuthrization('admin','admin-hr')*/)
   async getOneOrganization(req: Request, res: Response)
   {
     try {
@@ -58,7 +58,7 @@ export class OrganizationController{
   }
 
   //todo:Update Organization
-  @httpPatch('/update/:id'/*,authMiddleware,roleWiseAuthrization('admin','admin-hr')*/)
+  @httpPatch('/update/:orgId'/*,authMiddleware,roleWiseAuthrization('admin','admin-hr')*/)
   async updateOrganization(req: Request, res: Response)
   {
     try {
@@ -72,11 +72,12 @@ export class OrganizationController{
   }
 
   //todo:Delete Organization
-  @httpDelete('/delete/:id'/*,authMiddleware,roleWiseAuthrization('admin','admin-hr')*/)
+  @httpDelete('/delete/:orgId'/*,authMiddleware,roleWiseAuthrization('admin','admin-hr')*/)
   async deleteOrganization(req: Request, res: Response)
   {
       try {
         const {orgId}=req.params;
+        console.log("Inside repository layer",orgId);
         const deletedOrg=await this.organizationService.deleteOrganization(orgId);
         res.status(deletedOrg.code).json({message:deletedOrg.message});
       } catch (error) {

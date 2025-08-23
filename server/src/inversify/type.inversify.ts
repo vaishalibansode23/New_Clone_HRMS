@@ -64,4 +64,7 @@ export const TYPES = {
     LeaveService:Symbol.for("LeaveService"),
     LeaveRepo:Symbol.for("LeaveRepo"),
 
+    NotificationController:Symbol.for("NotificationController"),
+    NotificationService:Symbol.for("NotificationService")
+
 }

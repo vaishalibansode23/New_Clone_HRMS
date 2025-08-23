@@ -1,59 +1,295 @@
-# `/api/role/create` Endpoint Documentation
+# Role (Designation) API Documentation
 
-## Description
+This document describes the Role (Designation)-related endpoints for the Interglade HRMS system.
 
-Creates a new role in the system. The role must be associated with an existing department.
+---
 
-## Request
+## Base URL
 
+```
+/api/role
+```
+
+---
+
+## Endpoints
+
+### 1. Create Role
+
+- **URL:** `/create`
 - **Method:** `POST`
-- **Endpoint:** `/api/role/create`
-- **Content-Type:** `application/json`
+- **Description:** Creates a new role (designation) under a department.
+- **Request Body:**
+    ```json
+    {
+      "departmentId": "string (MongoId, required)",
+      "roleName": "string (required)"
+    }
+    ```
+- **Demo Example:**
+    ```json
+    {
+      "departmentId": "60f7c2b8e1d2c12a34567891",
+      "roleName": "Senior Developer"
+    }
+    ```
+- **Success Response:**
+    - **Status Code:** `201`
+    - **Body:**
+      ```json
+      {
+        "message": "Success",
+        "data": {
+          "status": 201,
+          "message": "Success",
+          "data": {
+            "_id": "60f7c2b8e1d2c12a34567892",
+            "departmentId": "60f7c2b8e1d2c12a34567891",
+            "roleName": "Senior Developer"
+          }
+        }
+      }
+      ```
+- **Error Response:**
+    - **Status Code:** `500`
+    - **Body:**
+      ```json
+      {
+        "message": "Internal Server Error"
+      }
+      ```
 
-### Request Body
+---
 
-```json
-{
-    "deptId": "ObjectId of the department",
-    "roleName": "Name of the role"
-}
-```
+### 2. Get All Roles
 
-- `deptId` (string, required): MongoDB ObjectId referencing the department.
-- `roleName` (string, required): Name of the role to be created.
+- **URL:** `/getall`
+- **Method:** `GET`
+- **Description:** Retrieves all roles (designations) with pagination and department/organization info.
+- **Query Parameters (optional):**
+    - `page`: number (default: 1)
+    - `limit`: number (default: 10)
+    - `sort`: string (e.g., "roleName")
+- **Success Response:**
+    - **Status Code:** `200`
+    - **Body:**
+      ```json
+      {
+        "message": "Getting all records",
+        "data": [
+          {
+            "_id": "60f7c2b8e1d2c12a34567892",
+            "departmentId": {
+              "_id": "60f7c2b8e1d2c12a34567891",
+              "deptName": "Development",
+              "deptType": "Technical",
+              "organizationId": {
+                "_id": "60f7c2b8e1d2c12a34567890",
+                "organizationName": "Acme Corp",
+                "location": "New York"
+              }
+            },
+            "roleName": "Senior Developer"
+          }
+        ],
+        "meta": {
+          "total": 1,
+          "page": 1,
+          "pages": 1
+        }
+      }
+      ```
+- **Error Response:**
+    - **Status Code:** `500`
+    - **Body:**
+      ```json
+      {
+        "message": "Internal Server Error"
+      }
+      ```
 
-## Example Request
+---
 
-```json
-POST /api/role/create
-Content-Type: application/json
+### 3. Get Role By Id
 
-{
-    "deptId": "60c72b2f9b1d8e001c8e4b8a",
-    "roleName": "HR Manager"
-}
-```
+- **URL:** `/getbyid/:roleId`
+- **Method:** `GET`
+- **Description:** Retrieves a single role (designation) by its ID, including department and organization info.
+- **Path Parameter:**
+    - `roleId`: string (Role ObjectId)
+- **Success Response:**
+    - **Status Code:** `200`
+    - **Body:**
+      ```json
+      {
+        "data": {
+          "_id": "60f7c2b8e1d2c12a34567892",
+          "departmentId": {
+            "_id": "60f7c2b8e1d2c12a34567891",
+            "deptName": "Development",
+            "deptType": "Technical",
+            "organizationId": {
+              "_id": "60f7c2b8e1d2c12a34567890",
+              "organizationName": "Acme Corp",
+              "location": "New York"
+            }
+          },
+          "roleName": "Senior Developer"
+        },
+        "message": "Role found"
+      }
+      ```
+- **Error Response:**
+    - **Status Code:** `404`
+    - **Body:**
+      ```json
+      {
+        "message": "Role not exist"
+      }
+      ```
+    - **Status Code:** `500`
+    - **Body:**
+      ```json
+      {
+        "message": "Internal Server Error"
+      }
+      ```
 
-## Responses
+---
 
-| Status Code | Description                        |
-|-------------|------------------------------------|
-| 201         | Role created successfully          |
-| 400         | Invalid input data                 |
-| 404         | Department not found               |
-| 500         | Internal server error              |
+### 4. Update Role
 
-## Related Files
+- **URL:** `/update/:roleId`
+- **Method:** `PATCH`
+- **Description:** Updates the name and/or department of a role (designation).
+- **Path Parameter:**
+    - `roleId`: string (Role ObjectId)
+- **Request Body:**
+    ```json
+    {
+      "roleName": "string (required)",
+      "departmentId": "string (MongoId, required)"
+    }
+    ```
+- **Demo Example:**
+    ```json
+    {
+      "roleName": "Lead Developer",
+      "departmentId": "60f7c2b8e1d2c12a34567891"
+    }
+    ```
+- **Success Response:**
+    - **Status Code:** `204`
+    - **Body:**
+      ```json
+      {
+        "message": "updated Successfully",
+        "data": {
+          "_id": "60f7c2b8e1d2c12a34567892",
+          "departmentId": "60f7c2b8e1d2c12a34567891",
+          "roleName": "Lead Developer"
+        }
+      }
+      ```
+- **Error Response:**
+    - **Status Code:** `404`
+    - **Body:**
+      ```json
+      {
+        "message": "Role not exist"
+      }
+      ```
+    - **Status Code:** `500`
+    - **Body:**
+      ```json
+      {
+        "message": "Internal Server Error"
+      }
+      ```
 
-- `role.controller.ts`: Handles the HTTP request and response logic.
-- `role.service.ts`: Contains the business logic for creating a role.
-- `role.repo.ts`: Manages database operations for the Role model.
+---
 
-## Model Reference
+### 5. Delete Role
 
-```ts
-interface IRole {
-    deptId: mongoose.Schema.Types.ObjectId,
-    roleName: string
-}
-```
+- **URL:** `/delete/:roleId`
+- **Method:** `DELETE`
+- **Description:** Deletes a role (designation) by its ID.
+- **Path Parameter:**
+    - `roleId`: string (Role ObjectId)
+- **Success Response:**
+    - **Status Code:** `204`
+    - **Body:**
+      ```json
+      {
+        "message": "deleted Successfully",
+        "data": {
+          "_id": "60f7c2b8e1d2c12a34567892",
+          "departmentId": "60f7c2b8e1d2c12a34567891",
+          "roleName": "Lead Developer"
+        }
+      }
+      ```
+- **Error Response:**
+    - **Status Code:** `404`
+    - **Body:**
+      ```json
+      {
+        "message": "Role not exist"
+      }
+      ```
+    - **Status Code:** `500`
+    - **Body:**
+      ```json
+      {
+        "message": "Internal Server Error"
+      }
+      ```
+
+---
+
+### 6. Get Roles By Department
+
+- **URL:** `/getbydept/:deptId`
+- **Method:** `GET`
+- **Description:** Retrieves all roles for a given department by its ID.
+- **Path Parameter:**
+    - `deptId`: string (Department ObjectId)
+- **Success Response:**
+    - **Status Code:** `200`
+    - **Body:**
+      ```json
+      {
+        "data": [
+          { "roleName": "Software Engineer" },
+          { "roleName": "QA Engineer" }
+        ],
+        "message": "Success"
+      }
+      ```
+- **Error Response:**
+    - **Status Code:** `404`
+    - **Body:**
+      ```json
+      {
+        "message": "no roles exist"
+      }
+      ```
+    - **Status Code:** `500`
+    - **Body:**
+      ```json
+      {
+        "message": "Internal Server Error"
+      }
+      ```
+
+---
+
+## Notes
+
+- All endpoints return JSON responses.
+- Some endpoints may require authentication and authorization (middleware is present but commented out).
+- Data validation is performed using DTOs and `class-validator`.
+- Deleting a role may also delete related users (see model hooks).
+
+---
+

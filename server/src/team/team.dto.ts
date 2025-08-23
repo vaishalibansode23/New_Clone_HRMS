@@ -4,8 +4,8 @@ export class TeamDto {
   @IsString()
   teamName?: string;
 
-  @IsString()
-  admin?: string;
+  // @IsString()
+  // admin?: string;
 
   @IsString()
   teamLead?: string;

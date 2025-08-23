@@ -8,6 +8,7 @@ export class OrganizationService{
     constructor(@inject(TYPES.OrganizationRepo) private organizationRepo: OrganizationRepo) {}
   
   deleteOrganization = async (orgId: string) =>{
+    console.log("Inside service layer");
     return await this.organizationRepo.deleteOrganization(orgId);
   }
   updateOrganization= async (orgId: string , updatedLocation:string) =>{

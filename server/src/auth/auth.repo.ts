@@ -36,18 +36,21 @@ export class AuthRepo {
   async sendOtp(emailAddress: string) {
     try {
       const userExit = await userModel.findOne({ email: emailAddress });
-      console.log(userExit);
+     // console.log(userExit);
 
       if (!userExit) {
         return { status: 404, message: "user not exist" };
       }
 
       const otp = generateOTP();
-      console.log(otp);
+      //console.log(otp);
 
       userExit.otp = otp;
       userExit.otpExpires = new Date(Date.now() + 10 * 60 * 1000);
+      console.log("hellooooooooooo1");
       await userExit.save();
+      console.log("hellooooooooooo");
+      
 
       return {
         status: 200,

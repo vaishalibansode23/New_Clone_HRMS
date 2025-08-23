@@ -8,6 +8,8 @@ export class OrganizationRepo{
 
     deleteOrganization = async(orgId: string) =>{
           try {
+                    console.log("Inside repository layer");
+                    
                     const deletedOrg=await Organization.findById({_id:orgId});
                     if(deletedOrg)
                     {

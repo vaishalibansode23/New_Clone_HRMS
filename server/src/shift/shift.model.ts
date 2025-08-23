@@ -1,9 +1,10 @@
 import mongoose from "mongoose"
 import { userModel } from "../users/user.model";
 
-interface IShift{
+export interface IShift{
     shiftName:string,
-    time:string
+    fromTime:string,
+    toTime:string
 }
 
 const shiftSchema=new mongoose.Schema<IShift>({
@@ -16,14 +17,20 @@ const shiftSchema=new mongoose.Schema<IShift>({
         unique:true,
 
     },
-    time:{
+    fromTime:{
         type:String,
-        enum:['09 to 06','10 to 07','11 to 08','12 to 09'],
-        default:'09 to 06',
+        default:'09:00 AM',
         required:true,
-        unique:true,
+    },
+    toTime:{
+       type:String,
+        default:'06:00 AM',
+        required:true,
     }
 });
+
+// Create a compound index
+shiftSchema.index({ fromTime: 1, toTime: 1 }, { unique: true });
 
 shiftSchema.pre('findOneAndDelete', async function (next) {
   const shift = await this.model.findOne(this.getFilter());

@@ -9,20 +9,26 @@ import { validateDto } from '../middleware/validateDto.middleware';
 import { ShiftDto } from "./shift.dto";
 import { userModel } from "../users/user.model";
 import { adminSockets } from "../config/adminSockets";
-import { Notification } from "../sockets/notification.model";
+import { Notification } from "../nottification/notification.model";
+import { error } from "console";
+import { shiftRequestModel } from "./shiftRequest.model";
+import { Shift } from "./shift.model";
 
 @controller('/api/shift')
 export class ShiftController{
 
     constructor(@inject(TYPES.ShiftService) private shiftService:ShiftService){}
      //todo : Create Shift
-  @httpPost('/create',validateDto(ShiftDto)/*,authMiddleware,roleWiseAuthrization('Admin','Admin-Hr')*/)
+  @httpPost('/create',validateDto(ShiftDto),authMiddleware,roleWiseAuthrization('Admin','Admin-Hr'))
   async createShift(req:Request,res:Response)
   {
     try {
-      const {shiftName,time}=req.body;
-      const shift=await this.shiftService.createShift(shiftName,time);
-      res.status(201).json({message:'Success',data:shift});
+      const {shiftName,fromTime,toTime}=req.body;
+      const shift=await this.shiftService.createShift(shiftName,fromTime,toTime);
+      console.log(shift.message);
+      console.log(shift.data);
+      console.log(shift.error);
+      res.status(shift.code).json({message:shift.message,data:shift.data,error:shift.error});
     } catch (error) {
       res.status(500).json({message:'Internal Server Error'});
     }
@@ -41,7 +47,7 @@ export class ShiftController{
   }
 
   //todo:Get Shift By Id
-  @httpGet('/getbyid/:id'/*,authMiddleware,roleWiseAuthrization('Admin','Admin-Hr')*/)
+  @httpGet('/getbyid/:shiftId'/*,authMiddleware,roleWiseAuthrization('Admin','Admin-Hr')*/)
   async getOneShift(req: Request, res: Response)
   {
     try {
@@ -53,27 +59,33 @@ export class ShiftController{
     }
   }
   //todo:Update Shift
-  @httpPatch('/update/:id'/*,authMiddleware,roleWiseAuthrization('Admin','Admin-Hr')*/)
+  @httpPatch('/update/:shiftId'/*,authMiddleware,roleWiseAuthrization('Admin','Admin-Hr')*/)
   async updateShift(req: Request, res: Response)
   {
     try {
          const {shiftId}=req.params; 
-         const {updatedTime}=req.body;
-         const updatedShift=await this.shiftService.updateShift(shiftId,updatedTime);
-        res.status(updatedShift.code).json({message:updatedShift.message});
+         const {fromTime,toTime}=req.body;
+         const updatedShift=await this.shiftService.updateShift(shiftId,fromTime,toTime);
+         console.log(updatedShift.message);
+         console.log(updatedShift.data);
+         console.log(updatedShift.error)
+        res.status(updatedShift.code).json({message:updatedShift.message , data:updatedShift.data ,error:updatedShift.error});
     } catch (error) {
+      console.error("Update Shift Error:", error);
       res.status(500).json({message:'Internal Server Error'});
     }
   }
 
   //todo:Delete Shift
-  @httpDelete('/delete/:id'/*,authMiddleware,roleWiseAuthrization('Admin','Admin-Hr')*/)
+  @httpDelete('/delete/:shiftId'/*,authMiddleware,roleWiseAuthrization('Admin','Admin-Hr')*/)
   async deleteShift(req: Request, res: Response)
   {
       try {
         const {shiftId}=req.params;
         const deletedShift=await this.shiftService.deleteShift(shiftId);
-        res.status(deletedShift.code).json({message:deletedShift.message});
+        console.log(deletedShift.message);
+        console.log(deletedShift.data);
+        res.status(deletedShift.code).json({message:deletedShift.message , data:deletedShift.data});
       } catch (error) {
         res.status(500).json({message:'Internal Server Error'});
       }
@@ -84,9 +96,15 @@ export class ShiftController{
   async doShiftRequest(req: AuthRequest, res: Response)
   {
     try {
+      console.log("Inside controller layer");
       const userId=req.user._id;
       const {empId,deptName,empName,oldShift,newShift,description}=req.body;
+      console.log("Request body",req.body);
       const changedShift=await this.shiftService.doShiftRequest(empId,deptName,empName,oldShift,newShift,description);
+
+      const oldShiftName=await Shift.findById({_id:oldShift});
+      const newShiftName=await Shift.findById({_id:newShift});
+
       // Get socket and adminSocket map
       const io = req.app.get("io");
       const adminSockets = req.app.get("adminSockets"); 
@@ -98,7 +116,7 @@ export class ShiftController{
       if (!employee) {
         return res.status(404).json({ message: "Employee not found" });
       }
-      const message = `${employee.firstName} has applied for change shift from ${oldShift} to ${newShift}.`;
+      const message = `${employee.firstName} has applied for change shift from ${oldShiftName?.shiftName} to ${newShiftName?.shiftName}.`;
 
               // ------------------------
               // Notify All Admins (role: 'admin')
@@ -114,6 +132,7 @@ export class ShiftController{
                 } else {
                   await Notification.create({
                     recipient: adminId,
+                    name:employee.firstName,
                     message,
                     createdAt: new Date(),
                   });
@@ -136,6 +155,7 @@ export class ShiftController{
                         } else {
                           await Notification.create({
                             recipient: adminHrId,
+                            name:employee.firstName,
                             message,
                             createdAt: new Date(),
                           });

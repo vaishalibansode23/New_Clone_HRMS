@@ -94,5 +94,17 @@ createDepartment = async (organizationId: string, deptType: string, deptName: st
       }
     }
 
+    getDeptByOrganization = async (orgId: string) =>{
+      try {
+            const depts=await Dept.find({organizationId:orgId}).select('deptName -_id');
+            if(depts.length>0)
+                {
+                    return {code:200,message:'Success',data:depts};
+                }
+                return {code:404,message:'Department not exist'};
+      } catch (error) {
+                return {code:500,message:"Internal Server Error"};
+      }
+   }
 
 }

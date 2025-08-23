@@ -1,5 +1,6 @@
 import mongoose from "mongoose";
 import { Role } from "../designation/designation.model";
+import { userModel } from "../users/user.model";
 
 interface IDept{
     organizationId:mongoose.Schema.Types.ObjectId,
@@ -32,7 +33,13 @@ const deptSchema=new mongoose.Schema<IDept>({
 
 deptSchema.pre('deleteOne', { document: true, query: false }, async function (next) {
   const depId = this._id;
-  await Role.deleteMany({ department: depId });
+  await Role.deleteMany({ departmentId: depId });
+
+  const users=await userModel.find({departmentIdId:depId});
+    
+    for (const user of users) {
+      await user.deleteOne(); 
+    }
   next();
 });
 

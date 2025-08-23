@@ -15,7 +15,7 @@ import { upload } from "../config/multer.config";
 import { authMiddleware, AuthRequest } from "../middleware/auth.middleware";
 import { roleWiseAuthrization } from "../middleware/roleWiseAuthrization.middleware";
 import { userModel } from "./user.model";
-import { Notification } from "../sockets/notification.model";
+import { Notification } from "../nottification/notification.model";
 import { teamModel } from "../team/team.model";
 
 @controller("/api/emp")
@@ -43,6 +43,82 @@ export class UserController {
   async createUser(@request() req: Request, @response() res: Response) {
     try {
       const result = await this.userService.createUser(req.body, req);
+      // Get socket and adminSocket map
+      const io = req.app.get("io");
+      const adminSockets = req.app.get("adminSockets");
+      // Fetch the employee by id to get the name of employee
+      const employee = await userModel.findById(result.id);
+      if (!employee) {
+        return res.status(404).json({ message: "Employee not found" });
+      }
+      console.log(employee);
+      console.log(employee.firstName);
+      console.log(result.data?.firstName, "kkkkkk");
+      const message = `${result.data?.firstName} has resgistered as new active ${employee.role}`;
+
+      // ------------------------
+      // Notify All Admins (role: 'admin')
+      // ------------------------
+      const admins = await userModel.find({ role: "Admin" }).select("_id");
+      for (const admin of admins) {
+        const adminId = admin._id.toString();
+        const adminSocketId = adminSockets.get(adminId);
+
+        if (adminSocketId) {
+          io.to(adminSocketId).emit("leave-applied", { message });
+          console.log(message, "admin get nottification");
+        } else {
+          await Notification.create({
+            recipient: adminId,
+            name:employee.firstName,
+            message,
+            createdAt: new Date(),
+          });
+        }
+      }
+
+      // ------------------------
+      // Notify All AdminHrs (role: 'Admin-Hr')
+      // ------------------------
+      const adminHrs = await userModel.find({ role: "Admin-Hr" }).select("_id");
+      for (const adminHr of adminHrs) {
+        const adminHrId = adminHr._id.toString();
+        const adminHrSocketId = adminSockets.get(adminHrId);
+
+        if (adminHrSocketId) {
+          io.to(adminHrSocketId).emit("leave-applied", { message });
+          console.log(message, "Admin-Hr get nottification");
+        } else {
+          await Notification.create({
+            recipient: adminHrId,
+            name:employee.firstName,
+            message,
+            createdAt: new Date(),
+          });
+        }
+      }
+
+      // ------------------------
+      // Notify All AdminHrs (role: 'Jr-Hr')
+      // ------------------------
+      const jrHrs = await userModel.find({ role: "Jr-Hr" }).select("_id");
+      for (const jrHr of jrHrs) {
+        const jrHrId = jrHr._id.toString();
+        const jrHrSocketId = adminSockets.get(jrHrId);
+
+        if (jrHrSocketId) {
+          io.to(jrHrSocketId).emit("leave-applied", { message });
+          console.log(message, "jrHr get nottification");
+        } else {
+          await Notification.create({
+            recipient: jrHrId,
+            name:employee.firstName,
+            message,
+            createdAt: new Date(),
+          });
+        }
+      }
+
       return res.status(result.status).json({ message: result.message });
     } catch (error) {
       console.log(error);
@@ -86,6 +162,17 @@ export class UserController {
       res.status(500).json({ message: "Internal Server Error" });                 
     }
   }
+
+   //TODO: Get All Reporting Manager By Vaishali
+  @httpGet("/getallrm", authMiddleware, roleWiseAuthrization('Admin'))
+async getAllReportingManager(req: Request, res: Response) {
+  try {
+    const result = await this.userService.getAllReportingManager();
+    return res.status(result.status).json({ message: result.message, data: result.data });
+  } catch (error) {
+    res.status(500).json({ message: "Internal Server Error" });
+  }
+}
 
   //TODO: Update employee
   @httpPatch(
@@ -143,7 +230,7 @@ async updateEmployee(@request() req: Request, @response() res: Response) {
 
   //todo:Update Employess shift
   @httpPatch(
-    "/updateshift",
+    "/updateshift/:shiftRequestId/:shiftStatus",
     authMiddleware,
     roleWiseAuthrization("Admin", "Admin-Hr")
   )
@@ -291,7 +378,7 @@ async updateEmployee(@request() req: Request, @response() res: Response) {
   }
 
   //todo:Get All employees
-  @httpGet('/getall',authMiddleware,roleWiseAuthrization('Admin' , 'Admin-Hr' , 'Jr-Hr'))
+  @httpGet('/getallemps',authMiddleware,roleWiseAuthrization('Admin' , 'Admin-Hr' , 'Jr-Hr'))
   async getAllEmployees(req:Request,res:Response)
   {
     try {

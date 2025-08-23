@@ -13,13 +13,15 @@ export class RoleController{
     constructor(@inject(TYPES.RoleService) private roleService:RoleService){}
 
     //todo : Create Role
-      @httpPost("/create", validateDto(RoleDto)/*,authMiddleware,roleWiseAuthrization('admin','admin-hr')*/)
+      @httpPost("/create", validateDto(RoleDto)/*,authMiddleware,roleWiseAuthrization('Admin','Admin-Hr')*/)
       async createRole(req: Request, res: Response) {
         try {
-          const { deptId , roleName } = req.body; 
+          const { departmentId , roleName } = req.body; 
           const role=await this.roleService.createRole(
-            deptId,roleName
+            departmentId,roleName
           );
+          console.log(role?.message);
+          console.log(role?.data);
           res.status(201).json({message:'Success',data:role});
         } catch (error) {
           res.status(500).json({ message: "Internal Server Error" });
@@ -27,7 +29,7 @@ export class RoleController{
       }
     
       //todo:Get All Role
-      @httpGet('/getall'/*,authMiddleware,roleWiseAuthrization('admin','admin-hr')*/)
+      @httpGet('/getall'/*,authMiddleware,roleWiseAuthrization('Admin','Admin-Hr')*/)
      async gelAllRole(req: Request, res: Response)
       {
         try { 
@@ -40,7 +42,7 @@ export class RoleController{
       }
     
       //todo:Get Role By Id
-      @httpGet('/getbyid/:id'/*,authMiddleware,roleWiseAuthrization('admin','admin-hr')*/)
+      @httpGet('/getbyid/:roleId'/*,authMiddleware,roleWiseAuthrization('Admin','Admin-Hr')*/)
       async getOneRole(req: Request, res: Response)
       {
         try {
@@ -53,32 +55,47 @@ export class RoleController{
       }
     
        //todo:Update Role
-      @httpPatch('/update/:id'/*,authMiddleware,roleWiseAuthrization('admin','admin-hr')*/)
+      @httpPatch('/update/:roleId'/*,authMiddleware,roleWiseAuthrization('Admin','Admin-Hr')*/)
       async updateRole(req: Request, res: Response)
       {
         try {
              const {roleId}=req.params; 
-             const {updatedRoleName}=req.body;
-             const updatedRole=await this.roleService.updateRole(roleId,updatedRoleName);
-            res.status(updatedRole.code).json({message:updatedRole.message});
+             const {roleName,departmentId}=req.body;
+             const updatedRole=await this.roleService.updateRole(roleId,roleName,departmentId);
+             console.log(updatedRole.message);
+             console.log(updatedRole.data);
+             res.status(updatedRole.code).json({message:updatedRole.message,data:updatedRole.data});
         } catch (error) {
           res.status(500).json({message:'Internal Server Error'});
         }
       }
     
       //todo:Delete Role
-      @httpDelete('/delete/:id'/*,authMiddleware,roleWiseAuthrization('admin','admin-hr')*/)
+      @httpDelete('/delete/:roleId'/*,authMiddleware,roleWiseAuthrization('Admin','Admin-Hr')*/)
       async deleteRole(req: Request, res: Response)
       {
           try {
             const {roleId}=req.params;
             const deletedRole=await this.roleService.deleteRole(roleId);
-            res.status(deletedRole.code).json({message:deletedRole.message});
+            console.log(deletedRole.message);
+            console.log(deletedRole.data);
+            res.status(deletedRole.code).json({message:deletedRole.message,data:deletedRole.data});
           } catch (error) {
             res.status(500).json({message:'Internal Server Error'});
           }
       }
     
-
+      //todo:Get Roles By Departments
+      @httpGet('/getbydept/:deptId'/*,authMiddleware,roleWiseAuthrization('Admin','Admin-Hr')*/)
+      async getRolesByDept(req: Request, res: Response)
+      {
+          try {
+                const {deptId}=req.params;
+                const roles=await this.roleService.getRolesByDept(deptId);
+                res.status(roles.statusCode).json({data:roles.data,message:roles.message});
+          } catch (error) {
+            res.status(500).json({message:'Internal Server Error'});
+          }
+      }
     
 }

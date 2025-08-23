@@ -137,21 +137,29 @@ export class UserRepo {
           const shiftRequest=await shiftRequestModel.findById({_id:shiftRequestId});
           if(shiftRequest)
           {
-            const updatedShiftRequest=await shiftRequestModel.updateOne({status:shiftStatus},{new:true});
+            const updatedShiftRequest=await shiftRequestModel.updateOne({ _id: shiftRequestId },
+              { $set: { status:shiftStatus } });
+            console.log("updatedShiftRequest",updatedShiftRequest)
+            console.log("shiftStatus",shiftStatus)
+            console.log("shiftTime",shiftTime)
+            console.log("shiftName",shiftName)
             if(shiftStatus === 'Approved')
             {
               const userId=shiftRequest.empId;
-              const updatedEmp=await userModel.findOne({empId:userId});
+              const updatedEmp=await userModel.findOne({_id:userId});
               let shift;
               if(updatedEmp)
               {
-                shift = await Shift.findOne({ shiftName, shiftTime });
+                shift = await Shift.findOne({ shiftName });
+                console.log("shift",shift)
              if (shift) {
+              console.log("inside if block")
             // Update the employee's shiftId
-              await userModel.updateOne(
-              { empId: userId },
+              const updatedUser=await userModel.updateOne(
+              { _id: userId },
               { $set: { shiftId: shift._id } }
             );
+            console.log("updatedUser",updatedUser)
             }
             }
             return {statusCode:200,message:'Successfully updated',data:shift}
@@ -261,12 +269,22 @@ export class UserRepo {
     }
   }
 
-  //TODO: Get all employee
-  async getAllEmp() {
+ 
+
+  //TODO: Get all Reporting Manager
+  async getAllReportingManager() {
     try {
-      const result = await userModel.find().populate({
-        path: "designationId",
-      });
+      const result = await userModel.find({ role: "Reporting-Manager" }).select("firstName lastName email empId");
+      if (!result || result.length === 0) {
+        return { status: 404, message: "No Reporting Managers found" };
+      }
+      return { status: 200, data: result };
+    } catch (error) {
+      console.error(error);
+      return { status: 500, message: "Internal Server Error" };
+    }
+  }
+
    //TODO: Create HR
     async  createHr(email: string, password: string){
       try {
@@ -299,16 +317,25 @@ export class UserRepo {
       }
     }
 
+     // //TODO: Get all employee
+  async getAllEmp() {
+    try {
+      const result = await userModel.find().populate({
+        path: "designationId",
+      });
+
       if (!result) {
         return { status: 404, message: "no data availabel" };
       }
 
       return { status: 200, message: "data fetch successfully", data: result };
-    } catch (error) {
+    } 
+  catch (error) {
       return { status: 500, message: "Internal Server error" };
     }
   }
 
+  
   //TODO: get by id
   async getEmpById(empId: string) {
     try {
