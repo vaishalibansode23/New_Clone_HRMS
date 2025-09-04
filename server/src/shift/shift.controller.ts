@@ -35,7 +35,7 @@ export class ShiftController{
   }
 
   //todo:Get All Shift
-  @httpGet('/getall'/*,authMiddleware,roleWiseAuthrization('Admin','Admin-Hr')*/)
+  @httpGet('/getall',authMiddleware,roleWiseAuthrization('Admin','Admin-Hr'))
  async gelAllShift(req: Request, res: Response)
   {
     try {
@@ -47,7 +47,7 @@ export class ShiftController{
   }
 
   //todo:Get Shift By Id
-  @httpGet('/getbyid/:shiftId'/*,authMiddleware,roleWiseAuthrization('Admin','Admin-Hr')*/)
+  @httpGet('/getbyid/:shiftId',authMiddleware,roleWiseAuthrization('Admin','Admin-Hr'))
   async getOneShift(req: Request, res: Response)
   {
     try {
@@ -59,7 +59,7 @@ export class ShiftController{
     }
   }
   //todo:Update Shift
-  @httpPatch('/update/:shiftId'/*,authMiddleware,roleWiseAuthrization('Admin','Admin-Hr')*/)
+  @httpPatch('/update/:shiftId',authMiddleware,roleWiseAuthrization('Admin','Admin-Hr'))
   async updateShift(req: Request, res: Response)
   {
     try {
@@ -77,7 +77,7 @@ export class ShiftController{
   }
 
   //todo:Delete Shift
-  @httpDelete('/delete/:shiftId'/*,authMiddleware,roleWiseAuthrization('Admin','Admin-Hr')*/)
+  @httpDelete('/delete/:shiftId',authMiddleware,roleWiseAuthrization('Admin','Admin-Hr'))
   async deleteShift(req: Request, res: Response)
   {
       try {

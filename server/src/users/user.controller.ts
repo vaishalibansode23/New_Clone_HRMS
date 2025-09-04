@@ -127,7 +127,7 @@ export class UserController {
   }
 
   //TODO: Get all employee
-  @httpGet("/getall"/*, authMiddleware, roleWiseAuthrization('admin')*/)
+  @httpGet("/getall", authMiddleware, roleWiseAuthrization('Admin', 'Admin-Hr','Jr-Hr'))
   async getAllEmp(req: Request, res: Response){
     try {
       const result = await this.userService.getAllEmp()

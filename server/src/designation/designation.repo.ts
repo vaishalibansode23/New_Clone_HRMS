@@ -26,17 +26,17 @@ export class RoleRepo {
   gelAllRole = async (query: ParsedQs) => {
     try {
       const paginatedData = await queryBuilder(Role, query, {
-        searchFields: ["roleName","departmentId.deptName"],
+        searchFields: ["roleName","department.deptName"],
         filters: {},
         page: Number(query.page),
         limit: Number(query.limit),
         sort: query.sort as string,
         allowedSortFields: [
           "roleName",
-          "departmentId.deptName",
-          "departmentId.deptType",
-          "departmentId.organizationId.location",
-          "departmentId.organizationId.organizationName",
+          "department.deptName",
+          "department.deptType",
+          "organization.location",
+          "organization.organizationName",
         ],
         defaultSort: "roleName",
         lookups: [
@@ -45,21 +45,22 @@ export class RoleRepo {
             from: "depts",
             localField: "departmentId",
             foreignField: "_id",
-            as: "departmentId",
+            as: "department",
             unwind: true,
             projectFields: ["deptName", "deptType", "organizationId"],
           },
           // Nested lookup for deptId.organizationId
           {
             from: "organizations",
-            localField: "departmentId.organizationId",
+            localField: "department.organizationId",
             foreignField: "_id",
-            as: "departmentId.organizationId",
+            as: "organization",
             unwind: true,
             projectFields: ["organizationName", "location"],
           },
         ],
       });
+      console.log(paginatedData.data, "In Repo Layer");
       return { data: paginatedData.data, meta: paginatedData.meta };
     } catch (error) {
       return { status: 500, message: "Internal Server Error" };

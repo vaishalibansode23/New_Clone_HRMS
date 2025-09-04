@@ -22,7 +22,7 @@ const leaveSchema = new mongoose_1.default.Schema({
     },
     leaveType: {
         type: String,
-        enum: ['Sick Leave', 'Casual Leave'],
+        enum: ['Sick Leave', 'Casual Leave', 'Half Day'],
         required: true
     },
     date: {
@@ -41,6 +41,16 @@ const leaveSchema = new mongoose_1.default.Schema({
     toDate: {
         type: Date,
         required: true
+    },
+    fromDayType: {
+        type: String,
+        enum: ["Full", "Half"],
+        default: "Full"
+    },
+    toDayType: {
+        type: String,
+        enum: ["Full", "Half"],
+        default: "Full"
     },
     total: {
         type: Number

@@ -41,17 +41,17 @@ export class AuthController{
       const Id=user.user?._id;
       console.log("is mongodbId",Id);
       
-        if(user.role === 'Admin')
-      {
-         return res.render("adminDashboard",{
-      adminId: Id,
-    })
-      }
-      else if(user.role == 'Reporting-Manager'){
-        return res.render("socketTest",{
-      adminId: Id,
-    })
-        }
+    //     if(user.role === 'Admin')
+    //   {
+    //      return res.render("adminDashboard",{
+    //   adminId: Id,
+    // })
+    //   }
+    //   else if(user.role == 'Reporting-Manager'){
+    //     return res.render("socketTest",{
+    //   adminId: Id,
+    // })
+    //     }
       return res
         .status(user.status)
         .json({ message: user.message, accessToken: user.accessToken , refreshToken:user.refreshToken,role:user.role,data:user.user,isAuthenticated:true });
@@ -121,13 +121,17 @@ async refreshToken(req: Request, res: Response) {
   }
 
   //Todo : SendOTP Controller
-  @httpPost("/send-otp" /* ,authMiddleware*/)
+  @httpPost("/send-otp")
   async sendOTPController(req: AuthRequest, res: Response) {
     try {
+      console.log("NNNNNNNNNNNNNNNNNNNNNNNNNNN",req.body);
+      
       const { email } = req.body;
       console.log("email",email);
       
       const message = await this.authService.sendOTP(email);
+      console.log("message",message);
+      
       res.json({ message });
     } catch (error: any) {
       res.status(400).json({ error: error.message });
@@ -135,12 +139,14 @@ async refreshToken(req: Request, res: Response) {
   }
 
   //Todo : VerifyOTP Controller
-  @httpPost("/verify-otp" /*, authMiddleware*/)
+  @httpPost("/verify-otp" )
   async verifyOTPController(req: AuthRequest, res: Response) {
     try {
       const { email, otp } = req.body;
 
       const message = await this.authService.verifyOTP(email, otp);
+      console.log("message",message);
+      
       res.json({ message });
     } catch (error: any) {
       res.status(400).json({ error: error.message });
@@ -148,7 +154,7 @@ async refreshToken(req: Request, res: Response) {
   }
 
   //Todo : ResetPassword Controller
-  @httpPost("/reset-password"/*, authMiddleware*/)
+  @httpPost("/reset-password")
   async resetPasswordController(req: AuthRequest, res: Response) {
     try {
       const { email, otp, password } = req.body;

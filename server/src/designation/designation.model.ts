@@ -23,7 +23,7 @@ roleSchema.pre('findOneAndDelete', async function (next) {
 //   if (desig) await userModel.deleteMany({ designationId: desig._id });
 const filter = this.getFilter();
 const depId = filter._id;
-const users = await userModel.find({ departmentIdId: depId });
+const users = await userModel.find({ departmentId: depId });
 
 for (const user of users) {
   await user.deleteOne(); 

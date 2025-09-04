@@ -13,7 +13,7 @@ export class OrganizationController{
     constructor(@inject(TYPES.OrganizationService) private organizationService: OrganizationService) {}
 
   //todo : Create Organization
-  @httpPost('/create',/* validateDto(OrganizationDto),authMiddleware,roleWiseAuthrization('admin', 'admin-hr')*/)
+  @httpPost('/create', validateDto(OrganizationDto),authMiddleware,roleWiseAuthrization('Admin', 'Admin-Hr'))
   async createOrganization(req: Request, res: Response) {
     try {
       console.log("in cpntroller");
@@ -33,7 +33,7 @@ export class OrganizationController{
   }
 
   //todo:Get All Organizations
-  @httpGet('/getall',/*authMiddleware,roleWiseAuthrization('admin', 'admin-hr')*/)
+  @httpGet('/getall',authMiddleware,roleWiseAuthrization('Admin', 'Admin-Hr'))
  async gelAllOrganization(req: Request, res: Response)
   {
     try {
@@ -45,7 +45,7 @@ export class OrganizationController{
   }
 
   //todo:Get Organization By Id
-  @httpGet('/getbyid/:orgId'/*,authMiddleware,roleWiseAuthrization('admin','admin-hr')*/)
+  @httpGet('/getbyid/:orgId',authMiddleware,roleWiseAuthrization('Admin','Admin-Hr'))
   async getOneOrganization(req: Request, res: Response)
   {
     try {
@@ -58,7 +58,7 @@ export class OrganizationController{
   }
 
   //todo:Update Organization
-  @httpPatch('/update/:orgId'/*,authMiddleware,roleWiseAuthrization('admin','admin-hr')*/)
+  @httpPatch('/update/:orgId',authMiddleware,roleWiseAuthrization('Admin','Admin-Hr'))
   async updateOrganization(req: Request, res: Response)
   {
     try {
@@ -72,7 +72,7 @@ export class OrganizationController{
   }
 
   //todo:Delete Organization
-  @httpDelete('/delete/:orgId'/*,authMiddleware,roleWiseAuthrization('admin','admin-hr')*/)
+  @httpDelete('/delete/:orgId',authMiddleware,roleWiseAuthrization('Admin','Admin-Hr'))
   async deleteOrganization(req: Request, res: Response)
   {
       try {

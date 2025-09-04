@@ -152,7 +152,8 @@ let LeaveRepo = class LeaveRepo {
             }
         };
         //todo:Apply For Leave
-        this.applyForLeave = async (userId, empId, empName, leaveType, day, fromDate, toDate, reason, currentMonthBalanceLeave /*, balanceLeaves:number */, totalDays) => {
+        this.applyForLeave = async (userId, empId, empName, leaveType, day, fromDate, toDate, reason, currentMonthBalanceLeave /*, balanceLeaves:number */, totalDays, fromDayType = "Full", // NEW
+        toDayType = "Full") => {
             try {
                 console.log("currentMonthBalanceLeave", currentMonthBalanceLeave);
                 const leave = new leave_model_1.leaveModel({
@@ -163,6 +164,8 @@ let LeaveRepo = class LeaveRepo {
                     day,
                     fromDate,
                     toDate,
+                    fromDayType,
+                    toDayType,
                     total: totalDays,
                     reason,
                     date: Date.now(),

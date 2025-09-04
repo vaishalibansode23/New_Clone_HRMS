@@ -32,10 +32,10 @@ let LeaveController = class LeaveController {
     //todo:1) Apply For Leave
     async applyForLeave(req, res) {
         try {
-            const { empId, empName, leaveType, day, fromDate, toDate, reason } = req.body;
+            const { empId, empName, leaveType, day, fromDate, toDate, reason, fromDayType, toDayType } = req.body;
             const userId = req.user._id;
             //console.log(userId,"in controller");
-            const leave = await this.leaveService.applyForLeave(userId, empId, empName, leaveType, day, fromDate, toDate, reason);
+            const leave = await this.leaveService.applyForLeave(userId, empId, empName, leaveType, day, fromDate, toDate, reason, fromDayType, toDayType);
             // Get socket and adminSocket map
             const io = req.app.get("io");
             const adminSockets = req.app.get("adminSockets");

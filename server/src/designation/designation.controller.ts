@@ -13,7 +13,7 @@ export class RoleController{
     constructor(@inject(TYPES.RoleService) private roleService:RoleService){}
 
     //todo : Create Role
-      @httpPost("/create", validateDto(RoleDto)/*,authMiddleware,roleWiseAuthrization('Admin','Admin-Hr')*/)
+      @httpPost("/create", validateDto(RoleDto),authMiddleware,roleWiseAuthrization('Admin','Admin-Hr'))
       async createRole(req: Request, res: Response) {
         try {
           const { departmentId , roleName } = req.body; 
@@ -29,7 +29,7 @@ export class RoleController{
       }
     
       //todo:Get All Role
-      @httpGet('/getall'/*,authMiddleware,roleWiseAuthrization('Admin','Admin-Hr')*/)
+      @httpGet('/getall',authMiddleware,roleWiseAuthrization('Admin','Admin-Hr'))
      async gelAllRole(req: Request, res: Response)
       {
         try { 
@@ -42,7 +42,7 @@ export class RoleController{
       }
     
       //todo:Get Role By Id
-      @httpGet('/getbyid/:roleId'/*,authMiddleware,roleWiseAuthrization('Admin','Admin-Hr')*/)
+      @httpGet('/getbyid/:roleId',authMiddleware,roleWiseAuthrization('Admin','Admin-Hr'))
       async getOneRole(req: Request, res: Response)
       {
         try {
@@ -55,7 +55,7 @@ export class RoleController{
       }
     
        //todo:Update Role
-      @httpPatch('/update/:roleId'/*,authMiddleware,roleWiseAuthrization('Admin','Admin-Hr')*/)
+      @httpPatch('/update/:roleId',authMiddleware,roleWiseAuthrization('Admin','Admin-Hr'))
       async updateRole(req: Request, res: Response)
       {
         try {
@@ -71,7 +71,7 @@ export class RoleController{
       }
     
       //todo:Delete Role
-      @httpDelete('/delete/:roleId'/*,authMiddleware,roleWiseAuthrization('Admin','Admin-Hr')*/)
+      @httpDelete('/delete/:roleId',authMiddleware,roleWiseAuthrization('Admin','Admin-Hr'))
       async deleteRole(req: Request, res: Response)
       {
           try {
@@ -86,7 +86,7 @@ export class RoleController{
       }
     
       //todo:Get Roles By Departments
-      @httpGet('/getbydept/:deptId'/*,authMiddleware,roleWiseAuthrization('Admin','Admin-Hr')*/)
+      @httpGet('/getbydept/:deptId',authMiddleware,roleWiseAuthrization('Admin','Admin-Hr'))
       async getRolesByDept(req: Request, res: Response)
       {
           try {
