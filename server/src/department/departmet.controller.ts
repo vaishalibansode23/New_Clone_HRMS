@@ -13,7 +13,7 @@ export class DeptController{
 constructor(@inject(TYPES.DeptService) private deptService:DeptService){}
 
 //todo : Create DepartMent
-  @httpPost("/create", validateDto(DeptDto)/*,authMiddleware,roleWiseAuthrization('admin','admin-hr')*/)
+  @httpPost("/create", validateDto(DeptDto),authMiddleware,roleWiseAuthrization('Admin','Admin-Hr'))
   async createDepartment(req: Request, res: Response) {
     try {
       const { organizationId, deptType, deptName } = req.body;
@@ -29,7 +29,7 @@ constructor(@inject(TYPES.DeptService) private deptService:DeptService){}
   }
 
   //todo:Get All Departments
-  @httpGet('/getall'/*,authMiddleware,roleWiseAuthrization('admin','admin-hr')*/)
+  @httpGet('/getall',authMiddleware,roleWiseAuthrization('Admin','Admin-Hr'))
  async gelAllDepartments(req: Request, res: Response)
   {
     try {
@@ -41,7 +41,7 @@ constructor(@inject(TYPES.DeptService) private deptService:DeptService){}
   }
 
   //todo:Get Department By Id
-  @httpGet('/getbyid/:deptId'/*,authMiddleware,roleWiseAuthrization('admin','admin-hr')*/)
+  @httpGet('/getbyid/:deptId',authMiddleware,roleWiseAuthrization('Admin','Admin-Hr'))
   async getOneDepartment(req: Request, res: Response)
   {
     try {
@@ -54,7 +54,7 @@ constructor(@inject(TYPES.DeptService) private deptService:DeptService){}
   }
 
   //todo:Update Department
-  @httpPatch('/update/:deptId'/*,authMiddleware,roleWiseAuthrization('admin','admin-hr')*/)
+  @httpPatch('/update/:deptId',authMiddleware,roleWiseAuthrization('Admin','Admin-Hr'))
   async updateDepartment(req: Request, res: Response)
   {
     try {
@@ -68,7 +68,7 @@ constructor(@inject(TYPES.DeptService) private deptService:DeptService){}
   }
 
   //todo:Delete Department
-  @httpDelete('/delete/:deptId'/*,authMiddleware,roleWiseAuthrization('admin','admin-hr')*/)
+  @httpDelete('/delete/:deptId',authMiddleware,roleWiseAuthrization('Admin','Admin-Hr'))
   async deleteDepartment(req: Request, res: Response)
   {
       try {
@@ -81,7 +81,7 @@ constructor(@inject(TYPES.DeptService) private deptService:DeptService){}
   }
 
 //todo:Get Department By OrganizationId
-@httpGet('/getbyorg/:orgId/'/*,authMiddleware,roleWiseAuthrization('Admin','Admin-Hr')*/)
+@httpGet('/getbyorg/:orgId/',authMiddleware,roleWiseAuthrization('Admin','Admin-Hr'))
 async getDeptByOrganization(req: Request, res: Response)
 {
   try {

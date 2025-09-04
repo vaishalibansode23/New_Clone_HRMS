@@ -182,7 +182,9 @@ export class LeaveRepo {
     toDate: Date,
     reason: string,
     currentMonthBalanceLeave: number /*, balanceLeaves:number */,
-    totalDays: number
+    totalDays: number,
+    fromDayType: "Full" | "Half" = "Full",  // NEW
+    toDayType: "Full" | "Half" = "Full",     // NEW
   ) => {
     try {
       console.log("currentMonthBalanceLeave", currentMonthBalanceLeave);
@@ -194,6 +196,8 @@ export class LeaveRepo {
         day,
         fromDate,
         toDate,
+        fromDayType,
+        toDayType,
         total: totalDays,
         reason,
         date: Date.now(),

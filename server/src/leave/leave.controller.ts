@@ -38,7 +38,7 @@ export class LeaveController {
   )
   async applyForLeave(req: AuthRequest, res: Response) {
     try {
-      const { empId, empName, leaveType, day, fromDate, toDate, reason } =
+      const { empId, empName, leaveType, day, fromDate, toDate, reason ,fromDayType,toDayType } =
         req.body;
       const userId = req.user._id;
       //console.log(userId,"in controller");
@@ -50,7 +50,9 @@ export class LeaveController {
         day,
         fromDate,
         toDate,
-        reason
+        reason,
+        fromDayType,
+        toDayType
       );
 
       // Get socket and adminSocket map
@@ -325,7 +327,7 @@ export class LeaveController {
   }
 
    //todo: 4) Get All 'Pending' leaves
-  @httpGet('/getpending')
+  @httpGet('/getpending',authMiddleware)
   async getAllPendingLeaves(req: Request, res: Response)
   {
     try {

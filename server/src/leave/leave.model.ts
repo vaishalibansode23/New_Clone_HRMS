@@ -9,6 +9,8 @@ export interface ILeave{
     day:string,
     fromDate:Date,
     toDate:Date,
+    fromDayType:string,
+    toDayType:string,
     total:number,
     reason:string,
     currentMonthBalanceLeave:number,
@@ -31,7 +33,7 @@ const leaveSchema=new mongoose.Schema<ILeave>({
     },
     leaveType:{
         type:String,
-        enum:['Sick Leave' , 'Casual Leave'],
+        enum:['Sick Leave' , 'Casual Leave','Half Day'],
         required:true
     },
     date:{
@@ -51,6 +53,16 @@ const leaveSchema=new mongoose.Schema<ILeave>({
         type:Date,
         required:true
     },
+    fromDayType: {
+  type: String,
+  enum: ["Full", "Half"],
+  default: "Full"
+},
+toDayType: {
+  type: String,
+  enum: ["Full", "Half"],
+  default: "Full"
+},
     total:{
         type:Number
     },

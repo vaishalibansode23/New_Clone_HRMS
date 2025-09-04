@@ -67,6 +67,8 @@ export class AuthRepo {
   async verifyOtp(emailAddress: string, otp: string) {
     try {
       const user = await userModel.findOne({ email: emailAddress });
+      console.log("user",user);
+      
 
       if (!user || user.otp !== otp || new Date() > user.otpExpires!) {
         throw new Error("Invalid or expired OTP");
